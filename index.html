@@ -821,6 +821,17 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 #stage #rows .row[data-key="app"] .track > .tile.app{
   width:14.2857142857%;margin-right:0;
 }
+/* The row already has 22px of inset before the heading's x coordinate.
+   The fade ends just before the enlarged first icon at rest. */
+#stage #rows .row[data-key="app"] .wrap{
+  -webkit-mask-image:linear-gradient(to right,transparent 22px,black 62px,black calc(100% - 62px),transparent calc(100% - 22px));
+  mask-image:linear-gradient(to right,transparent 22px,black 62px,black calc(100% - 62px),transparent calc(100% - 22px));
+}
+/* The first input's content begins 20px inside its tile. */
+#stage #rows .row[data-key="dev"] .wrap{
+  -webkit-mask-image:linear-gradient(to right,transparent 22px,black 40px,black calc(100% - 40px),transparent calc(100% - 22px));
+  mask-image:linear-gradient(to right,transparent 22px,black 40px,black calc(100% - 40px),transparent calc(100% - 22px));
+}
 </style><style>#when{display:flex;flex-direction:column}
 #when #clock{white-space:nowrap;display:flex;align-items:flex-end;line-height:1;font-size:144px;text-shadow:none}
 #hm{display:block;line-height:0)}
