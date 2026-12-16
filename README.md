@@ -8,7 +8,7 @@ A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygall
 
 ## Install
 
-1. Download **frost-home-v1.0.0.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.0).
+1. Download **frost-home-v1.0.1.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.1).
 2. In the Glasshouse dashboard, open **Home → Launchers → Custom** and upload the ZIP. Select Frost Home.
 3. To switch back, choose Glasshouse Home or LG Home on the same tab. No server files need replacing.
 
@@ -16,7 +16,7 @@ A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygall
 
 Choose your wallpaper in Glasshouse. Try the Landscape set with 35% darkening and motion off. Keep the clock on and put Apps first for the layout shown above. You can reorder apps and inputs in the dashboard. The launcher uses its own standard view with a left-aligned clock, icon tiles and no Last opened panel. Common apps have monochrome symbols, others use their first letter. If you have two similar apps, renaming them with distinct initials can help.
 
-Use the arrow keys to navigate and OK to open a tile. The selected tile grows and brightens. Static highlights avoid live blur and SVG refraction. The clock and app symbols still use SVG.
+The Apps row shows at most seven icons at once. Move right past the seventh to reach more apps, or left to return. Use the arrow keys to navigate and OK to open a tile. The selected tile grows and brightens. Static highlights avoid live blur and SVG refraction. The clock and app symbols still use SVG.
 
 Home Assistant is optional. To show indoor readings, configure Home Info in Glasshouse and send your values through its Home Assistant integration. No credentials or readings are bundled. The launcher uses the local Glasshouse APIs and shares its layout settings, so changes made through the built-in arrangement controls can affect other views.
 

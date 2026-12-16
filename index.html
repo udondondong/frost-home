@@ -817,6 +817,10 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   box-shadow:none;opacity:1;
 }
 #stage #now,#stage #rows .tile{ text-shadow:none }
+/* Seven equal positions in the usable width. Keep dividers and labels off the icons. */
+#stage #rows .row[data-key="app"] .track > .tile.app{
+  width:14.2857142857%;margin-right:0;
+}
 </style><style>#when{display:flex;flex-direction:column}
 #when #clock{white-space:nowrap;display:flex;align-items:flex-end;line-height:1;font-size:144px;text-shadow:none}
 #hm{display:block;line-height:0)}
@@ -2379,6 +2383,7 @@ function glassArt(a) {
     if (!track || !wrap) return null;
     var view = wrap.clientWidth - 44, tr = trackOf(key);
     tr.max = Math.max(0, track.scrollWidth - view);
+    tr.slot = key === 'app' && !cardsOn() ? view / 7 : 0;
     return { track: track, view: view };
   }
 
@@ -2503,6 +2508,7 @@ function glassArt(a) {
           tr.gv = 0;
         }
       }
+      if (tr.slot && !tr.gv && !want) tr.target = Math.max(0, Math.min(tr.max, Math.round(tr.target / tr.slot) * tr.slot));
       var e = tr.x - tr.target;
       if (e || tr.v) {
         if (!smoothScroll || (Math.abs(e) < 0.05 && Math.abs(tr.v) < 3)) { tr.x = tr.target; tr.v = 0; }
