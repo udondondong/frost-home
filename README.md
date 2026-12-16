@@ -8,7 +8,7 @@ A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygall
 
 ## Install
 
-1. Download **frost-home-v1.0.2.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.2).
+1. Download **frost-home-v1.0.3.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.3).
 2. In the Glasshouse dashboard, open **Home → Launchers → Custom** and upload the ZIP. Select Frost Home.
 3. To switch back, choose Glasshouse Home or LG Home on the same tab. No server files need replacing.
 
