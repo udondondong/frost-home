@@ -1,0 +1,29 @@
+# Frost Home
+
+A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygallagher2024/glasshouse) on LG webOS TVs.
+
+![Preview layout with sample apps, inputs and indoor readings](preview.png)
+
+*Preview with sample data and the morning Landscape wallpaper by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The photo is not bundled in the ZIP or covered by the code license. Frost Home uses your own Glasshouse wallpaper and device lists.*
+
+## Install
+
+1. Download **frost-home-v1.0.0.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.0).
+2. In the Glasshouse dashboard, open **Home → Launchers → Custom** and upload the ZIP. Select Frost Home.
+3. To switch back, choose Glasshouse Home or LG Home on the same tab. No server files need replacing.
+
+## Make it yours
+
+Choose your wallpaper in Glasshouse. Try the Landscape set with 35% darkening and motion off. Keep the clock on and put Apps first for the layout shown above. You can reorder apps and inputs in the dashboard. The launcher uses its own standard view with a left-aligned clock, icon tiles and no Last opened panel. Common apps have monochrome symbols, others use their first letter. If you have two similar apps, renaming them with distinct initials can help.
+
+Use the arrow keys to navigate and OK to open a tile. The selected tile grows and brightens. Static highlights avoid live blur and SVG refraction. The clock and app symbols still use SVG.
+
+Home Assistant is optional. To show indoor readings, configure Home Info in Glasshouse and send your values through its Home Assistant integration. No credentials or readings are bundled. The launcher uses the local Glasshouse APIs and shares its layout settings, so changes made through the built-in arrangement controls can affect other views.
+
+## Compatibility and source
+
+Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT license. The complete launcher source is in index.html. It relies on the host's Home assets, fonts, dashboard APIs and injected launcher kit. It is not a standalone web page. Internal API changes in other versions may affect compatibility.
+
+The custom ZIP was installed and tested in the Glasshouse 0.178.0 emulator configured for webOS 11.2. The earlier integrated design also ran on an LG OLED TV. The packaged version has not been tested on physical hardware or older webOS releases.
+
+Launcher code is MIT licensed. App names and marks belong to their respective owners. Independent community project.
