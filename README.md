@@ -8,7 +8,7 @@ A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygall
 
 ## Install
 
-1. Download **frost-home-v1.0.3.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.3).
+1. Download **frost-home-v1.0.4.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.4).
 2. In the Glasshouse dashboard, open **Home → Launchers → Custom** and upload the ZIP. Select Frost Home.
 3. To switch back, choose Glasshouse Home or LG Home on the same tab. No server files need replacing.
 
@@ -24,6 +24,6 @@ Home Assistant is optional. To show indoor readings, configure Home Info in Glas
 
 Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT license. The complete launcher source is in index.html. It relies on the host's Home assets, fonts, dashboard APIs and injected launcher kit. It is not a standalone web page. Internal API changes in other versions may affect compatibility.
 
-The custom ZIP was installed and tested in the Glasshouse 0.178.0 emulator configured for webOS 11.2. The earlier integrated design also ran on an LG OLED TV. The packaged version has not been tested on physical hardware or older webOS releases.
+Version 1.0.4 was tested locally in Chrome with the Glasshouse launcher kit, sample data and simulated gradient fallback. The previous custom ZIP was installed and tested in the Glasshouse 0.178.0 emulator configured for webOS 11.2. The earlier integrated design also ran on an LG OLED TV. The packaged version has not been tested on physical hardware or older webOS releases.
 
 Launcher code is MIT licensed. App names and marks belong to their respective owners. Independent community project.
