@@ -797,7 +797,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 }
 #rows .frost svg{color:white;width:72%;height:72%;opacity:.70}
 #stage #rows .app .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#rows .app.focus .frost{transform:scale(1.105) translateY(-2px)}
+#rows .app.focus .frost{transform:scale(1.12)}
 
 
 @media(prefers-reduced-motion:reduce){#rows .app .frost{transition:none}}
@@ -810,11 +810,6 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   opacity:1;outline:none;text-shadow:none;
   background:linear-gradient(145deg,rgba(255,255,255,0.18039),rgba(255,255,255,0.07059) 55%,rgba(255,255,255,0.14902)),rgba(35,47,64,.25);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,0.25098);
-}
-#stage #rows .tile.app.focus .frost,
-#stage #rows .tile.dev.focus:not(.held){
-  background:linear-gradient(145deg,rgba(255,255,255,0.21176),transparent 55%,rgba(255,255,255,0.06275)),rgba(222,233,250,.29);
-  box-shadow:none;opacity:1;
 }
 #stage #now,#stage #rows .tile{ text-shadow:none }
 /* Seven equal positions in the usable width. Keep dividers and labels off the icons. */
@@ -846,9 +841,6 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 #stage #rows .tile.dev:not(.hidden){opacity:1}
 #stage #rows .dev .dico,#stage #info svg{color:rgba(242,248,255,.70)}
 #stage #rows .tile:not(.app),#stage .chip{border-radius:40px;transition:none}
-#stage #rows .app.focus .frost svg{opacity:.70}
-#stage #rows .tile.dev.focus .st,#stage #rows .tile.dev.focus .path{color:white}
-#stage #rows .tile.dev.focus .nm{font-weight:600}
 #stage .ha-meter i{background:#e3efff}
 #stage .ha.flash{background:rgba(220,233,255,0.23922);border-color:rgba(255,255,255,0.72941)}
 #stage:not(.alternative) #now{height:370px}
@@ -870,6 +862,20 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 
 #stage #rows .row h2 span,#stage #info .info-line span,#stage #rows .dev .st span{opacity:1;-webkit-text-fill-color:transparent}
 }
+#stage #rows .row[data-key="dev"] .track::after{content:"";flex:0 0 1px}
+/* Reserve room for the 12% expansion inside the scroll mask. */
+#stage #rows .row[data-key="dev"] .wrap{
+  padding-top:18px;padding-bottom:18px;margin-top:-12px;margin-bottom:-12px;
+}
+#stage #rows .row[data-key="dev"] .tile.dev{
+  margin-left:32px;margin-right:32px;
+  transition:transform .22s cubic-bezier(.2,.85,.3,1.2);
+}
+#stage #rows .row[data-key="dev"] .tile.dev.focus:not(.held){transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){
+  #stage #rows .row[data-key="dev"] .tile.dev{transition:none}
+}
+
 </style></head>
 <body>
 <div id="stage" class="no-search no-clock">
@@ -2452,8 +2458,9 @@ function glassArt(a) {
     if (!tile) tile = m.track.querySelector('.tile');
     var x = tr.target;
     if (tile) {
-      if (tile.offsetLeft + tile.offsetWidth > x + m.view) x = tile.offsetLeft + tile.offsetWidth - m.view;
-      if (tile.offsetLeft < x) x = tile.offsetLeft;
+      var pad = key === 'dev' ? 32 : 0;
+      if (tile.offsetLeft + tile.offsetWidth + pad > x + m.view) x = tile.offsetLeft + tile.offsetWidth + pad - m.view;
+      if (tile.offsetLeft - pad < x) x = tile.offsetLeft - pad;
     }
     tr.target = Math.max(0, Math.min(x, tr.max));
     if (instant) { tr.x = tr.target; tr.v = 0; paint(key); } else kick();
@@ -5492,13 +5499,7 @@ function glassArt(a) {
       "  background:linear-gradient(140deg,rgba(@edge@,.19),rgba(@glow@,.04) 56%,rgba(@edge@,.11)),rgba(@deep@,.4);" +
       "  box-shadow:inset 0 0 0 1px rgba(@edge@,.31);" +
       "}" +
-      "#stage[data-landscape] #rows .tile.app.focus .frost," +
-      "#stage[data-landscape] #rows .tile.dev.focus:not(.held){" +
-      "  background:linear-gradient(145deg,rgba(@edge@,.29),rgba(@deep@,.13) 65%),rgba(@glow@,.38);" +
-      "  box-shadow:none;" +
-      "}" +
-      "#stage[data-landscape] #rows .app .frost svg{color:rgb(@ink@);opacity:.81}" +
-      "#stage[data-landscape] #rows .app.focus .frost svg{opacity:1}";
+      "#stage[data-landscape] #rows .app .frost svg{color:rgb(@ink@);opacity:.81}";
   // Read the wallpaper once when it loads. No per-frame effects or polling.
   function tintHome(image, slot) {
     var base = {night:[103,132,193],morning:[158,179,200],
