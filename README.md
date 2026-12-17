@@ -14,6 +14,8 @@ A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygall
 
 ## Make it yours
 
+On the main branch, the clock, icons and labels pick up colours from each wallpaper when it loads. The same picture looks softer at night. Frost Home samples a small copy on the TV and uses a time-of-day palette if the picture can't be sampled. This feature isn't in the 1.0.4 ZIP.
+
 Choose your wallpaper in Glasshouse. Try the Landscape set with 35% darkening and motion off. Keep the clock on and put Apps first for the layout shown above. You can reorder apps and inputs in the dashboard. The launcher uses its own standard view with a left-aligned clock, icon tiles and no Last opened panel. Common apps have monochrome symbols, others use their first letter. If you have two similar apps, renaming them with distinct initials can help.
 
 The Apps row shows at most seven icons at rest. Apps and Inputs fade into the wallpaper at the edges as you scroll. Move right past the seventh to reach more apps, or left to return. Use the arrow keys to navigate and OK to open a tile. The selected tile grows and brightens. Static highlights avoid live blur and SVG refraction. The clock and app symbols still use SVG.

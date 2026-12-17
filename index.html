@@ -5469,6 +5469,78 @@ function glassArt(a) {
     preview = { wall: /^[a-z]+$/.test(String(p.wall || '')) ? p.wall : undefined,
                 hour: /^\d{1,2}$/.test(String(p.hour || '')) ? p.hour : undefined };
   }
+  var FROST_TINT_CSS = "#stage[data-landscape] #hm #ice stop," +
+      "#stage[data-landscape] #hm #glint stop {stop-color:rgb(@ink@)}" +
+      "#stage[data-landscape] #hm #ice stop:nth-child(2){stop-color:rgb(@edge@);stop-opacity:.51}" +
+      "#stage[data-landscape] #mer," +
+      "#stage[data-landscape] #rows .dev .dico," +
+      "#stage[data-landscape] #info svg {color:rgba(@ink@,.84)}" +
+      "@supports ((-webkit-background-clip:text) or (background-clip:text)) and (background:linear-gradient(155deg,rgba(229,239,255,.66),rgba(255,255,255,.8))) {" +
+      "#stage[data-landscape] #dateText," +
+      "#stage[data-landscape] #rows .row h2," +
+      "#stage[data-landscape] #rows .dev .nm," +
+      "#stage[data-landscape] #rows .dev .path," +
+      "#stage[data-landscape] #rows .dev .st," +
+      "#stage[data-landscape] #info .info-line {" +
+      "  background-image:linear-gradient(155deg,rgba(@ink@,.87),rgb(@ink@) 42%,rgba(@ink@,.82) 75%,rgba(@ink@,.94));" +
+      "}" +
+      "}" +
+      "#stage[data-landscape] #rows .app .frost," +
+      "#stage[data-landscape] .chip.focus,#stage[data-landscape] .btn.focus," +
+      "#stage[data-landscape] #rows .tile:not(.app).focus:not(.held){" +
+      "  color:rgba(@ink@,.84);" +
+      "  background:linear-gradient(140deg,rgba(@edge@,.19),rgba(@glow@,.04) 56%,rgba(@edge@,.11)),rgba(@deep@,.4);" +
+      "  box-shadow:inset 0 0 0 1px rgba(@edge@,.31);" +
+      "}" +
+      "#stage[data-landscape] #rows .tile.app.focus .frost," +
+      "#stage[data-landscape] #rows .tile.dev.focus:not(.held){" +
+      "  background:linear-gradient(145deg,rgba(@edge@,.29),rgba(@deep@,.13) 65%),rgba(@glow@,.38);" +
+      "  box-shadow:none;" +
+      "}" +
+      "#stage[data-landscape] #rows .app .frost svg{color:rgb(@ink@);opacity:.81}" +
+      "#stage[data-landscape] #rows .app.focus .frost svg{opacity:1}";
+  // Read the wallpaper once when it loads. No per-frame effects or polling.
+  function tintHome(image, slot) {
+    var base = {night:[103,132,193],morning:[158,179,200],
+                afternoon:[148,181,194],evening:[215,157,133]}[slot.key];
+    var tint = base, brightness = slot.key === 'night' ? 0 : .4;
+    try {
+      var canvas = document.createElement('canvas');
+      canvas.width = 24; canvas.height = 14;
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(image,0,0,24,14);
+      var px = ctx.getImageData(0,0,24,14).data;
+      var sum = [0,0,0], weight = 0, lum = 0;
+      for (var i=0; i<px.length; i+=4) {
+        var r=px[i], g=px[i+1], b=px[i+2];
+        var w = 1 + Math.min(60,Math.max(r,g,b)-Math.min(r,g,b));
+        weight+=w; sum[0]+=r*w; sum[1]+=g*w; sum[2]+=b*w;
+        lum+=.2126*r+.7152*g+.0722*b;
+      }
+      brightness = lum * slot.strength / (336*255);
+      var peak = Math.max(weight*40,sum[0],sum[1],sum[2]);
+      tint=base.map(function(v,k){return .65*v+.35*sum[k]*192/peak;});
+    } catch (ignore) {}
+    var light = Math.max(0, Math.min(1,(brightness-.055)/.26));
+    function mix(target, amount) {
+      return tint.map(function(v,k){return Math.round(v+(target[k]-v)*amount);}).join(',');
+    }
+    // Resolve numeric colours once so older webOS engines need no CSS variables.
+    var colours = {
+      ink: mix([246,246,247],.49+.42*light),
+      edge: mix([227,231,240],.23+.53*light),
+      deep: mix([5,9,18],.83-.08*light),
+      glow: mix([221,228,239],.04+.57*light)
+    };
+    var style = $('frostTint');
+    if (!style) {
+      style = document.createElement('style');
+      style.id = 'frostTint';
+      document.head.appendChild(style);
+    }
+    style.textContent = FROST_TINT_CSS.replace(/@([a-z]+)@/g, function (_, key) { return colours[key]; });
+    $('stage').setAttribute('data-landscape','on');
+  }
   function wallSlot() {
     if (preview.wall) for (var i = 1; i < WALL_SLOTS.length; i++) if (WALL_SLOTS[i].key === preview.wall) return WALL_SLOTS[i];
     var h = preview.hour !== undefined ? +preview.hour % 24 : new Date().getHours(), slot = WALL_SLOTS[0];
@@ -5619,6 +5691,7 @@ function glassArt(a) {
         }
       }
       for (var v = 0; v < videoLayers.length; v++) { videoLayers[v].style.opacity = 0; videoLayers[v].style.backgroundImage = ''; }
+      $('stage').removeAttribute('data-landscape');
       wallShown = null;
       return;
     }
@@ -5628,6 +5701,7 @@ function glassArt(a) {
     if (anim.style !== 'off' || !wallAvailable || (shuffled ? !picture : wallSlots && !wallSlots[slot.key])) {
       var blank = $('wall').querySelectorAll('.layer');
       for (var b = 0; b < blank.length; b++) { blank[b].style.opacity = 0; blank[b].style.backgroundImage = ''; }
+      $('stage').removeAttribute('data-landscape');
       wallShown = null;
       return;
     }
@@ -5643,6 +5717,7 @@ function glassArt(a) {
       if (!wallAvailable || anim.style !== 'off') return;
       if (shuffled ? wallChoice !== 'shuffle' || shuffle.id !== picture
         : wallChoice === 'shuffle' || wallRevision !== revision || wallSlot().key !== slot.key) return;
+      tintHome(img, slot);
       wallShown = id;
       next.style.backgroundImage = 'url(' + src + ')';
       next.style.opacity = slot.strength;
