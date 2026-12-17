@@ -876,6 +876,15 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   #stage #rows .row[data-key="dev"] .tile.dev{transition:none}
 }
 
+/* Keep the same seven slots and centre line at each size. */
+#stage[data-icons="small"] #rows .app .frost{transform:scale(.85)}
+#stage[data-icons="small"] #rows .app.focus .frost{transform:scale(.952)}
+#stage[data-icons="large"] #rows .app .frost{transform:scale(1.08)}
+#stage[data-icons="large"] #rows .app.focus .frost{transform:scale(1.2096)}
+#stage[data-solid-clock] #hm svg>use{fill:#edf5ff}
+#stage[data-solid-clock] #hm svg>rect{display:none}
+#stage[data-instant] #rows .app .frost,
+#stage[data-instant] #rows .row[data-key="dev"] .tile.dev{transition:none}
 </style></head>
 <body>
 <div id="stage" class="no-search no-clock">
@@ -1221,6 +1230,27 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 
   var data = null;       // the catalogue: apps, devices, channels, order
   // Frost Home presentation only. Never submit these overrides to the dashboard.
+  function watchFrostSettings() {
+    var store = kit && kit.storage;
+    if (!store || typeof store.onChange !== 'function' || typeof store.all !== 'function') return;
+    function read() {
+      store.all(function (err, prefs) {
+        if (err || !prefs) return;
+        var stage = $('stage');
+        function flag(name, enabled) {
+          if (enabled) stage.setAttribute(name, '');
+          else stage.removeAttribute(name);
+        }
+        flag('data-neutral', prefs.adaptiveAccent === false);
+        flag('data-solid-clock', prefs.clockStyle === 'solid');
+        flag('data-instant', prefs.animateFocus === false);
+        var size = prefs.iconSize;
+        stage.setAttribute('data-icons', size === 'small' || size === 'large' ? size : 'standard');
+      });
+    }
+    store.onChange(read);
+    read();
+  }
   function frostLayout(settings) {
     if (!settings) return settings;
     var view = {};
@@ -3730,8 +3760,7 @@ function glassArt(a) {
       (iptv.adder.open && iptv.adder.typing ? ' adtyping' : '') + (iptv.guide.open ? ' guiding' : '') + previewSizeClass() +
       (newsShown ? ' has-news' : '') + snowClass();
     // Home Assistant's media player shows IPTV while the guide or a player is up: told at once, not at the next heartbeat.
-    var iptvUp = !!(iptv.player.open || iptv.guide.open);
-    if (iptvUp !== iptvWasUp) { iptvWasUp = iptvUp; beat(); }
+    syncIptv();
     applyPointer(false);
     followPreview();
     rowsAboveBanner();
@@ -5476,30 +5505,30 @@ function glassArt(a) {
     preview = { wall: /^[a-z]+$/.test(String(p.wall || '')) ? p.wall : undefined,
                 hour: /^\d{1,2}$/.test(String(p.hour || '')) ? p.hour : undefined };
   }
-  var FROST_TINT_CSS = "#stage[data-landscape] #hm #ice stop," +
-      "#stage[data-landscape] #hm #glint stop {stop-color:rgb(@ink@)}" +
-      "#stage[data-landscape] #hm #ice stop:nth-child(2){stop-color:rgb(@edge@);stop-opacity:.51}" +
-      "#stage[data-landscape] #mer," +
-      "#stage[data-landscape] #rows .dev .dico," +
-      "#stage[data-landscape] #info svg {color:rgba(@ink@,.84)}" +
+  var FROST_TINT_CSS = "#stage[data-landscape]:not([data-neutral]) #hm #ice stop," +
+      "#stage[data-landscape]:not([data-neutral]) #hm #glint stop {stop-color:rgb(@ink@)}" +
+      "#stage[data-landscape]:not([data-neutral]) #hm #ice stop:nth-child(2){stop-color:rgb(@edge@);stop-opacity:.51}" +
+      "#stage[data-landscape]:not([data-neutral]) #mer," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .dev .dico," +
+      "#stage[data-landscape]:not([data-neutral]) #info svg {color:rgba(@ink@,.84)}" +
       "@supports ((-webkit-background-clip:text) or (background-clip:text)) and (background:linear-gradient(155deg,rgba(229,239,255,.66),rgba(255,255,255,.8))) {" +
-      "#stage[data-landscape] #dateText," +
-      "#stage[data-landscape] #rows .row h2," +
-      "#stage[data-landscape] #rows .dev .nm," +
-      "#stage[data-landscape] #rows .dev .path," +
-      "#stage[data-landscape] #rows .dev .st," +
-      "#stage[data-landscape] #info .info-line {" +
+      "#stage[data-landscape]:not([data-neutral]) #dateText," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .row h2," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .dev .nm," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .dev .path," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .dev .st," +
+      "#stage[data-landscape]:not([data-neutral]) #info .info-line {" +
       "  background-image:linear-gradient(155deg,rgba(@ink@,.87),rgb(@ink@) 42%,rgba(@ink@,.82) 75%,rgba(@ink@,.94));" +
       "}" +
       "}" +
-      "#stage[data-landscape] #rows .app .frost," +
-      "#stage[data-landscape] .chip.focus,#stage[data-landscape] .btn.focus," +
-      "#stage[data-landscape] #rows .tile:not(.app).focus:not(.held){" +
+      "#stage[data-landscape]:not([data-neutral]) #rows .app .frost," +
+      "#stage[data-landscape]:not([data-neutral]) .chip.focus,#stage[data-landscape]:not([data-neutral]) .btn.focus," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .tile:not(.app).focus:not(.held){" +
       "  color:rgba(@ink@,.84);" +
       "  background:linear-gradient(140deg,rgba(@edge@,.19),rgba(@glow@,.04) 56%,rgba(@edge@,.11)),rgba(@deep@,.4);" +
       "  box-shadow:inset 0 0 0 1px rgba(@edge@,.31);" +
       "}" +
-      "#stage[data-landscape] #rows .app .frost svg{color:rgb(@ink@);opacity:.81}";
+      "#stage[data-landscape]:not([data-neutral]) #rows .app .frost svg{color:rgb(@ink@);opacity:.81}";
   // Read the wallpaper once when it loads. No per-frame effects or polling.
   function tintHome(image, slot) {
     var base = {night:[103,132,193],morning:[158,179,200],
@@ -7086,30 +7115,62 @@ function glassArt(a) {
     return out;
   }
 
-  // The injected kit starts before the page and only exposes covered/list
-  // changes. Reuse its beat replies for HA, wallpaper and saver state.
+  // Share the launcher's single five-second heartbeat.
   var nativeOpen = XMLHttpRequest.prototype.open;
-  var kitBeats = !!(window.Glasshouse && typeof window.Glasshouse.onCovered === 'function'
-    && XMLHttpRequest.prototype.addEventListener && !iptvAppMode);
-  if (kitBeats) {
+  var kit = !iptvAppMode && window.Glasshouse;
+  var nativeBeats = !!(kit && typeof kit.onBeat === 'function' && typeof kit.setIptv === 'function');
+  var kitBeats = nativeBeats || !!(kit && typeof kit.onCovered === 'function'
+    && XMLHttpRequest.prototype.addEventListener);
+  function syncIptv() {
+    var up = !!(iptv.player.open || iptv.guide.open);
+    if (up === iptvWasUp) return;
+    iptvWasUp = up;
+    if (nativeBeats) kit.setIptv(up);
+    else beat();
+  }
+  function showReadings(view) {
+    rest(!!view.covered);
+    saverUp = !!(view.covered && view.saver);
+    renderInfo(view.info || null);
+    renderBoard(view.board || null);
+    renderNews(view.news || null);
+    renderRemoteBattery(view.remoteBattery || null);
+  }
+  var pendingView = null;
+  function receiveView(view) {
+    if (!data || !layout) { pendingView = view; return; }
+    pendingView = null;
+    // The kit calls raw HA values "value". The formatter expects "v".
+    var lines = view.info.map(function (line) {
+      return { icon: line.icon, label: line.label, v: line.value, unit: line.unit, before: line.before };
+    });
+    showReadings({ covered: view.covered, saver: view.saver, info: lines,
+      board: view.board, news: view.news, remoteBattery: view.remoteBattery });
+    if (!XMLHttpRequest.prototype.addEventListener) renderWeather(view.weather);
+  }
+  if (nativeBeats) kit.onBeat(receiveView);
+  function legacyIptv(xhr) {
+    var originalSend = xhr.send;
+    xhr.send = function (body) {
+      this.send = originalSend;
+      var payload;
+      if (typeof body === 'string') {
+        try { payload = JSON.parse(body); } catch (e) {}
+        if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+          payload.iptv = !!(iptv.player.open || iptv.guide.open);
+          body = JSON.stringify(payload);
+        }
+      }
+      return originalSend.call(this, body);
+    };
+  }
+  // Kit v5 omits wallpaper revisions, clock format and weather attribution.
+  // Observe those fields without changing the kit's outgoing request.
+  if (kitBeats && XMLHttpRequest.prototype.addEventListener) {
     XMLHttpRequest.prototype.open = function (method, url) {
       var result = nativeOpen.apply(this, arguments);
       if (method === 'POST' && url === '/api/home/beat') {
-        // Glasshouse expires IPTV after 15s. Refresh it on the kit's own
-        // five-second request, even when the guide has had no input.
-        var originalSend = this.send;
-        this.send = function (body) {
-          this.send = originalSend;
-          var payload;
-          if (typeof body === 'string') {
-            try { payload = JSON.parse(body); } catch (e) {}
-            if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
-              payload.iptv = !!(iptv.player.open || iptv.guide.open);
-              body = JSON.stringify(payload);
-            }
-          }
-          return originalSend.call(this, body);
-        };
+        if (!nativeBeats) legacyIptv(this);
         var sentBefore = cataloguesSent;
         this.addEventListener('loadend', function receive() {
           this.removeEventListener('loadend', receive);
@@ -7118,21 +7179,24 @@ function glassArt(a) {
           if (this.status >= 200 && this.status < 300) {
             try { reply = JSON.parse(this.responseText); } catch (e) {}
           }
-          applyBeat(reply, sentBefore);
+          applyBeat(reply, sentBefore, nativeBeats);
         });
       }
       return result;
     };
   }
 
-  // With the kit, only explicit events (IPTV, first render, return) need
-  // their own request. Without it, retain the integrated launcher timing.
+  // Only legacy launchers need to send their own event requests.
   function scheduleBeat(ms) {
     clearTimeout(beatTimer);
     beatTimer = setTimeout(beat, ms);
   }
 
   function beat() {
+    if (nativeBeats) {
+      if (pendingView && data && layout) receiveView(pendingView);
+      return;
+    }
     if (!kitBeats) scheduleBeat(BEAT_MS);
     // With no usable catalogue, let the server's ten-second watchdog recover Home.
     if (!data || !layout) return;
@@ -7147,7 +7211,7 @@ function glassArt(a) {
     });
   }
 
-  function applyBeat(r, sentBefore) {
+  function applyBeat(r, sentBefore, readingsHandled) {
       if (r && r.ok) {
         beatFails = 0;
         if (iptvAppMode) {
@@ -7176,14 +7240,9 @@ function glassArt(a) {
           guideOnly = true;
           if (guideOnlyLeft() || (r.covered && !r.saver)) return window.close();
         }
-        rest(!!r.covered);
-        saverUp = !!(r.covered && r.saver);
+        if (!readingsHandled) showReadings(r);
         if (!kitBeats && r.saver) scheduleBeat(SAVER_BEAT_MS);
         renderWeather(r.weather || null);
-        renderInfo(r.info || null);
-        renderBoard(r.board || null);
-        renderNews(r.news || null);
-        renderRemoteBattery(r.remoteBattery || null);
         // webOS 4: two minutes behind another app, not the screen saver, the
         // view closes itself to give its memory back; Home opens it afresh.
         coveredSince = r.covered && !r.saver ? (coveredSince || Date.now()) : 0;
@@ -7437,12 +7496,13 @@ function glassArt(a) {
     updateWall();
   }
   beat();
+  watchFrostSettings();
   // A cold start by the Guide key, or by the standalone IPTV app.
   guideLaunch(true);
   if (iptvAppMode) loadIptv();
   else { try { if (window.localStorage.getItem(IPTV_ON_KEY) === '1') loadIptv(); } catch (e) {} }
   load();
-  if (!iptvAppMode) {
+  if (!iptvAppMode && !nativeBeats) {
     refreshWeather();
     refreshInfo();
   }

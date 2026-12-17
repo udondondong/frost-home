@@ -1,0 +1,22 @@
+{
+  "name": "Frost Home",
+  "version": "1.1.0-preview.1",
+  "author": "udondondong",
+  "license": "MIT",
+  "description": "A translucent clock, wallpaper colours and seven monochrome apps per row.",
+  "settings": [
+    { "key": "adaptiveAccent", "type": "toggle", "label": {"en":"Match colours to wallpaper","fr":"Adapter les couleurs au fond d’écran"}, "default": true },
+    { "key": "iconSize", "type": "select", "label": {"en":"App icon size","fr":"Taille des icônes"}, "default": "standard",
+      "options": [
+        {"value":"small","label":{"en":"Small","fr":"Petite"}},
+        {"value":"standard","label":{"en":"Standard","fr":"Standard"}},
+        {"value":"large","label":{"en":"Large","fr":"Grande"}}
+      ] },
+    { "key": "clockStyle", "type": "select", "label": {"en":"Clock style","fr":"Style de l’horloge"}, "default": "glass",
+      "options": [
+        {"value":"glass","label":{"en":"Glass","fr":"Verre"}},
+        {"value":"solid","label":{"en":"Solid","fr":"Opaque"}}
+      ] },
+    { "key": "animateFocus", "type": "toggle", "label": {"en":"Animate app and input selection","fr":"Animer la sélection des applications et des entrées"}, "default": true }
+  ]
+}
