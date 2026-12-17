@@ -7087,8 +7087,7 @@ function glassArt(a) {
   }
 
   // The injected kit starts before the page and only exposes covered/list
-// changes. Reuse its beat replies for HA, wallpaper and saver state. This
-// page-local listener leaves the request, payload and kit callbacks intact.
+  // changes. Reuse its beat replies for HA, wallpaper and saver state.
   var nativeOpen = XMLHttpRequest.prototype.open;
   var kitBeats = !!(window.Glasshouse && typeof window.Glasshouse.onCovered === 'function'
     && XMLHttpRequest.prototype.addEventListener && !iptvAppMode);
@@ -7096,6 +7095,21 @@ function glassArt(a) {
     XMLHttpRequest.prototype.open = function (method, url) {
       var result = nativeOpen.apply(this, arguments);
       if (method === 'POST' && url === '/api/home/beat') {
+        // Glasshouse expires IPTV after 15s. Refresh it on the kit's own
+        // five-second request, even when the guide has had no input.
+        var originalSend = this.send;
+        this.send = function (body) {
+          this.send = originalSend;
+          var payload;
+          if (typeof body === 'string') {
+            try { payload = JSON.parse(body); } catch (e) {}
+            if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+              payload.iptv = !!(iptv.player.open || iptv.guide.open);
+              body = JSON.stringify(payload);
+            }
+          }
+          return originalSend.call(this, body);
+        };
         var sentBefore = cataloguesSent;
         this.addEventListener('loadend', function receive() {
           this.removeEventListener('loadend', receive);
