@@ -2,9 +2,9 @@
 
 A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygallagher2024/glasshouse) on LG webOS TVs.
 
-![Preview layout with sample apps, inputs and indoor readings](preview.png)
+![Frost Home at sunset with seven apps and a selected game console](preview.png)
 
-*Preview with sample data and the morning Landscape wallpaper by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The photo is not bundled in the ZIP or covered by the code license. Frost Home uses your own Glasshouse wallpaper and device lists.*
+*Preview of the main branch with sample data and the evening Landscape wallpaper by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The photo is not bundled in the ZIP or covered by the code license. Frost Home uses your own Glasshouse wallpaper and device lists.*
 
 ## Install
 
