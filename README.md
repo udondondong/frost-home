@@ -34,13 +34,28 @@ Choose **Automatic** to follow the weather reported by Glasshouse. You can also 
 | --- | --- |
 | [![Rain over the lake at sunset](previews/rain.png)](previews/rain.png) | [![Snow in the afternoon](previews/snow.png)](previews/snow.png) |
 
-## Music player · personal setup
+## Music player · source preview
 
-**The music player is part of my personal setup.** I can pause music or skip tracks from the home screen, even when the music is playing on speakers in another room.
+The published 1.2.1 ZIP does not include music controls. To try them, download the source from this branch and create a ZIP with only `index.html`, `launcher.json`, `settings.html` and `LICENSE` at the root. Upload it under **Home → Launchers → Custom**. Keep `bridge.cjs` separate.
 
-A small service on my TV uses Home Assistant to find the active speaker or Cast group and send it playback commands. I configured it for the speakers in my home. The launcher ZIP alone can’t do that, so I left the controls and the service out of the community download.
+When music starts on a supported speaker, Frost Home shows the title, artist and progress below the inputs. Use the remote to pause, resume or skip tracks when the speaker supports those controls.
 
-![Personal build with playback controls, track, artist and progress below the inputs](previews/music.png)
+![Playback controls, track, artist and progress below the inputs](previews/music.png)
+
+### Set up music controls
+
+Music is off by default. It requires the **Home Assistant integration in Glasshouse** and a separate [Frost speaker bridge](bridge.cjs) on the TV. The launcher ZIP alone cannot control speakers. You can use the rest of Frost Home without either dependency.
+
+1. Connect Glasshouse to Home Assistant. In Home Assistant, play a track and check that the speaker or group reports the track title and supports playback controls. If a group is missing, add its media player to the Glasshouse Home Assistant bar with controls enabled.
+2. On a rooted TV with the Glasshouse server installed, the bridge uses the existing Glasshouse connection. It needs the server’s internal `haentity` and `habar` modules and the local dashboard on port 8080. Keep Home Assistant credentials out of the launcher. The bridge can discover speaker entities outside the bar and excludes TVs and entries with controls disabled.
+3. For a temporary test, copy `bridge.cjs` to its own folder on the TV and run `node bridge.cjs` there over SSH. Skip this step if the matching bridge is already running. It listens only on the TV’s loopback address on port 18473. Keep the session open while testing. Ctrl+C stops the test service.
+4. Open **Home settings → Music player** and switch it on. Choose a mode and use Left or Right to select a device when prompted.
+
+- **Automatic** follows an active group first, then an individual speaker.
+- **Preferred group** lets you identify a group by name even if Home Assistant reports it as a speaker. When it stops playing, Automatic takes over.
+- **Specific speaker** follows only the selected device. The player stays hidden when that speaker is idle.
+
+If you see **Service offline**, check the bridge and reopen Home settings. If you see **No speakers**, check the Home Assistant connection and the speaker permissions. Switching off the player hides the controls and leaves your music playing.
 
 All screenshots use sample data and the Landscape wallpapers by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The wallpapers are separate from the ZIP and code licence.
 
@@ -74,6 +89,6 @@ Home Assistant is optional. Send up to four labelled values through Glasshouse H
 
 Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT licence. The launcher uses Glasshouse assets, fonts, APIs and the injected launcher kit. The kit supplies heartbeat readings and keeps the IPTV guide flag current. Glasshouse API changes may affect compatibility.
 
-The preview build ran on an LG OLED with Glasshouse 0.180.0. The release build was tested in Chrome with simulated readings and the Glasshouse launcher kit. Older webOS versions remain untested.
+The new speaker modes have been tested with simulated speakers. Testing on a physical TV is still pending.
 
 Launcher code is MIT licensed. App names and marks belong to their respective owners. Independent community project.

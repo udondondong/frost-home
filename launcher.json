@@ -1,6 +1,6 @@
 {
   "name": "Frost Home",
-  "version": "1.2.1",
+  "version": "1.2.1-preview.1",
   "author": "udondondong",
   "license": "MIT",
   "description": "A translucent clock, wallpaper colours and seven monochrome apps per row.",
@@ -301,6 +301,19 @@
           }
         }
       ]
+    },
+    {
+      "key": "speakerPlayer",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "en": "Music player",
+        "fr": "Lecteur audio"
+      },
+      "help": {
+        "en": "Requires Home Assistant and the Frost speaker bridge on this TV.",
+        "fr": "Nécessite Home Assistant et le service audio Frost sur ce téléviseur."
+      }
     },
     {
       "key": "homeInfoEnabled",
