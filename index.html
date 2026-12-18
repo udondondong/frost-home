@@ -12,7 +12,7 @@
          body:not(.no-crossfade) .treeCrown{transition:opacity 2.4s ease}
          #stage[data-scene-fade] #rows .app .frost svg,
          #stage[data-scene-fade] #wxIcon svg,#stage[data-scene-fade] #rbat svg,
-         #stage[data-scene-fade] #np-fill,#stage[data-scene-fade] #quickGear,
+         #stage[data-scene-fade] #quickGear,
          #stage[data-scene-fade] #rows .dev[data-category]:before{transition:color 2.4s ease}
          #stage[data-scene-fade] #hm stop,#stage[data-scene-fade] .tileBase{transition:stop-color 2.4s ease}
        }
@@ -1063,59 +1063,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 html.resting #frost-rain,html.rain-hidden #frost-rain{display:none}
 @media(prefers-reduced-motion:reduce){#frost-rain canvas{animation:none;opacity:.55}}
 
-#np{position:absolute;bottom:47px;left:50%;margin-left:-186px;width:372px;line-height:1.15;color:rgba(234,240,248,.88);font-family:Outfit,sans-serif;font-weight:400;z-index:2}
-#np[hidden],#np-time[hidden]{display:none}
-.np-row,.np-keys,#np-time{display:flex;align-items:center}
-.np-row{flex-direction:column;text-align:center}
-.np-keys{order:-1;justify-content:center;margin-bottom:4px}
-.np-copy{width:100%;min-width:0}
-.np-copy div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-#np-room{font-size:15px;letter-spacing:1.6px;text-transform:uppercase;opacity:.74}
-#np-title{font-size:24px;font-weight:500;margin:3px 0}
-#np-album{font-size:18px;opacity:.8}
-#np[data-weight="light"],#np[data-weight="light"] #np-title{font-weight:300}
-#np[data-weight="regular"] #np-title{font-weight:400}
-#np[data-weight="medium"]{font-weight:500}
-#np[data-weight="medium"] #np-title{font-weight:600}
-.np-keys button{background:none;color:inherit;border:0;outline:0;padding:0;margin:0;width:56px;height:43px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.np-keys svg{width:25px;height:25px;fill:currentColor;opacity:.85}
-.np-keys button:nth-child(2) svg{width:30px;height:30px}
-.np-keys button:focus svg,.np-keys button:hover svg{transform:scale(1.24);opacity:1}
-#np-time{width:288px;flex:none;margin-top:13px}
-.np-line{position:relative;flex:1;height:2px;border-radius:4px;overflow:hidden}
-.np-line:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:currentColor;opacity:.23}
-#np-fill{height:100%;background:currentColor;transform-origin:left;border-radius:4px}
-#np:not([data-layout]){bottom:83px;width:630px;left:112px;margin:0}
-#np:not([data-layout]) .np-row{flex-direction:row;text-align:left}
-#np:not([data-layout]) .np-copy{width:auto;flex:1;min-width:0;margin-right:26px}
-#np:not([data-layout]) .np-keys{order:1;margin:0}
-#np:not([data-layout]) #np-time{position:absolute;bottom:-15px;left:0;width:100%}
-#np:not([data-layout]) #np-room{font-size:17px;letter-spacing:.5px;text-transform:none;opacity:.76}
-#np:not([data-layout]) #np-title{font-size:27px;margin:3px 0 0}
-#np:not([data-layout]) #np-album{font-size:20px}
-#np:not([data-layout]){left:50%;width:750px;margin-left:-375px}
-#np:not([data-layout]) .np-keys{order:-1;margin-right:25px}
-#np:not([data-layout]) .np-copy{display:flex;align-items:baseline;margin:0}
-#np:not([data-layout]) #np-room{display:none}
-#np:not([data-layout]) #np-title{margin:0}
-#np:not([data-layout]) #np-album{flex:1;font-size:22px}
-#np:not([data-layout]) #np-album:not(:empty):before{content:'  ·  ';white-space:pre}
-#np:not([data-layout]) #np-time{bottom:-9px}
-
-#np .chosen svg,#np button:focus svg,#np button:hover svg{opacity:1;transform:scale(1.16)}
-#np .np-keys button:not(.chosen):not(:hover):not(:focus) svg{opacity:.74}
-#stage[data-landscape][data-soft-night] #now,#stage[data-landscape][data-soft-night] #rows,#stage[data-landscape][data-soft-night] #np{opacity:.85}
-#np button:disabled{opacity:.35}
-</style><style>
- #np:not([data-layout]) .np-copy{overflow:hidden;align-items:center;height:36px;line-height:1.3}
- #np:not([data-layout]){width:560px;margin-left:-280px}
- #np:not([data-layout]) .np-keys{flex:none;margin-right:20px}
- /* Auto margins split spare space and collapse to zero for scrolling tracks. */
- #np .np-caption{display:flex;align-items:baseline;flex:none;margin:0 auto;white-space:nowrap}
- #np:not([data-layout]) .np-caption #np-title,#np:not([data-layout]) .np-caption #np-album{flex:none;max-width:none;overflow:visible;font:400 21.6px/1.3 Outfit,sans-serif;opacity:.86}
- #np:not([data-layout]) .np-caption #np-album{font-size:20.7px;font-weight:300;opacity:.68}
- #np .np-truncated .np-caption{max-width:100%}
- #np:not([data-layout]) .np-truncated .np-caption #np-title,#np:not([data-layout]) .np-truncated .np-caption #np-album{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+#stage[data-landscape][data-soft-night] #now,#stage[data-landscape][data-soft-night] #rows{opacity:.85}
  </style></head>
 <body>
 <div id="stage" class="no-search no-clock">
@@ -1157,21 +1105,6 @@ html.resting #frost-rain,html.rain-hidden #frost-rain{display:none}
   </section>
 
   <main id="rows"><div id="rowStack"></div></main>
-  <section id="np" hidden aria-label="Now playing">
-  <div class="np-row">
-    <div class="np-copy">
-      <div id="np-room"></div>
-      <div id="np-title" aria-live="polite"></div>
-      <div id="np-album"></div>
-    </div>
-    <div id="np-time"><div class="np-line"><div id="np-fill"></div></div></div>
-    <div class="np-keys">
-      <button aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4 7 12l13 8z"/></svg></button>
-      <button aria-label="Pause"><svg viewBox="0 0 24 24"><path id="np-symbol" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
-      <button aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l13 8-13 8z"/></svg></button>
-    </div>
-  </div>
-</section>
 <script src="/assets/qr.js"></script><style>
 #quickGear,#quickPanel{position:absolute;right:98px;bottom:60px;z-index:55;color:#c5d2e8;font:400 26px Outfit,sans-serif}
 #quickGear,#quickPanel button{border:0;cursor:pointer;color:inherit;background:none;font:inherit;outline:0}
@@ -1230,7 +1163,6 @@ html[lang=fr] #stage[data-dashboard] #weather[data-sun]{min-width:196px}
 <button id="quickBattery" role="switch" aria-checked="false">Remote battery<i></i></button>
 <button id="quickEffects" role="switch" aria-checked="true">Weather effects<i></i></button>
 <button id="quickMode">Effect<span>‹　Automatic　›</span></button>
-<button id="quickMusic" role="switch" aria-checked="true">Music player<i></i></button>
 <a id="quickPortal" role="button" tabindex="0" href="#quickScan"><span>Advanced settings<small>Scan with your phone</small></span><span aria-hidden="true">›</span></a>
 <section id="quickScan" hidden tabindex="-1" aria-labelledby="quickScanTitle">
 <h2 id="quickScanTitle">Advanced settings</h2>
@@ -1279,13 +1211,13 @@ window.tintQuickSettings=function(c,manual){
 var panel=document.getElementById('quickPanel'),gear=document.getElementById('quickGear'),buttons=Array.from(panel.querySelectorAll('button')),ports=document.getElementById('quickPorts'),keys=buttons.filter(b=>b!==ports),modes=['minimal','balanced','informative'];
 var portal=document.getElementById('quickPortal');
 buttons.push(portal);
- var defaults={"dashboard":"balanced","adaptiveAccent":true,"iconSize":"standard","clockStyle":"glass","animateFocus":true,"accentStyle":"dual","weatherEffects":true,"weatherMode":"auto","showAirPlay":false,"showRemoteBattery":false,"inputDock":"grouped","speakerPlayer":false,"homeInfoEnabled":true,"homeInfoLimit":"auto","homeInfoOrder":""},quickPrefs=window.quickPrefs={},saved={},pending={};
+ var defaults={"dashboard":"balanced","adaptiveAccent":true,"iconSize":"standard","clockStyle":"glass","animateFocus":true,"accentStyle":"dual","weatherEffects":true,"weatherMode":"auto","showAirPlay":false,"showRemoteBattery":false,"inputDock":"grouped","homeInfoEnabled":true,"homeInfoLimit":"auto","homeInfoOrder":""},quickPrefs=window.quickPrefs={},saved={},pending={};
  gear.hidden=true;
  window.syncFrostPanel=function(prefs){
    saved=Object.assign({},defaults,prefs);
    Object.assign(quickPrefs,saved,pending);
    gear.hidden=false;
-   ['showAirPlay','showRemoteBattery','weatherEffects',null,'speakerPlayer'].forEach(function(name,i){
+   ['showAirPlay','showRemoteBattery','weatherEffects'].forEach(function(name,i){
      if(name)keys[i+2].setAttribute('aria-checked',String(!!quickPrefs[name]));
    });
    updatePanel();
@@ -1294,7 +1226,7 @@ var scan=document.getElementById('quickScan'),code=document.getElementById('quic
     hint=document.getElementById('quickScanHint'),address=document.getElementById('quickUrl'),request=null;
 function leaveScan(){
  if(request){var pendingScan=request;request=null;pendingScan.abort()}
- scan.hidden=true;panel.classList.remove('scanning');code.innerHTML='';address.textContent='';
+ scan.hidden=true;panel.classList.remove('scanning');code.textContent = '';address.textContent='';
  portal.focus();
 }
 scan.querySelector('.back').onclick=leaveScan;
@@ -1331,9 +1263,9 @@ function labelPanel(){
  panel.querySelector('header').firstChild.nodeValue=heading;
  gear.setAttribute('aria-label',heading);panel.setAttribute('aria-label',heading);
  keys[0].setAttribute('aria-label',fr?'Fermer':'Close');
- const labels=fr?['Disposition','Entrées','Raccourci AirPlay','Pile de la télécommande','Effets météo','Effet','Lecteur audio']:
-   ['Layout','Inputs','AirPlay shortcut','Remote battery','Weather effects','Effect','Music player'];
- buttons.slice(1,8).forEach((button,i)=>button.firstChild.nodeValue=labels[i]);
+ const labels=fr?['Disposition','Entrées','Raccourci AirPlay','Pile de la télécommande','Effets météo','Effet']:
+   ['Layout','Inputs','AirPlay shortcut','Remote battery','Weather effects','Effect'];
+ buttons.slice(1,7).forEach((button,i)=>button.firstChild.nodeValue=labels[i]);
  function choice(button,list,value,en,localized){
    button.querySelector('span').textContent='‹　'+(fr?localized:en)[list.indexOf(value)]+'　›';
  }
@@ -1378,7 +1310,7 @@ function cycle(dir){var i=(modes.indexOf(quickPrefs.dashboard)+dir+3)%3;quickPre
 gear.onclick=function(){show(panel.hidden)};
 keys[0].onclick=function(){show(false)};
 keys[1].onclick=function(){cycle(1)};
-['showAirPlay','showRemoteBattery','weatherEffects',null,'speakerPlayer'].forEach(function(name,i){if(name)keys[i+2].onclick=function(){quickPrefs[name]=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',String(quickPrefs[name]));apply()}});
+['showAirPlay','showRemoteBattery','weatherEffects'].forEach(function(name,i){if(name)keys[i+2].onclick=function(){quickPrefs[name]=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',String(quickPrefs[name]));apply()}});
 function weather(dir){const opts=['auto','rain','snow'],i=(opts.indexOf(quickPrefs.weatherMode||'auto')+dir+3)%3;quickPrefs.weatherMode=opts[i];apply()}
 keys[5].onclick=function(){weather(1)};
 window.addEventListener('click',function(e){if(panel.contains(e.target)||gear.contains(e.target))return;if(!panel.hidden){e.stopPropagation();show(false);gear.blur()}},true);
@@ -1397,7 +1329,7 @@ window.addEventListener('keydown',function(e){
    var left=e.key==='ArrowLeft'||e.keyCode===37,up=e.key==='ArrowUp'||e.keyCode===38;
    if(left||up||e.key==='ArrowRight'||e.key==='ArrowDown'||e.keyCode===39||e.keyCode===40){
      e.preventDefault();
-     if(left||up){gear.blur();if(window.returnToPlayer)window.returnToPlayer(left)}
+     if(left||up)gear.blur();
    }
    return
  }
@@ -1740,9 +1672,6 @@ window.addEventListener('keyup',function(e){if(!panel.hidden||document.activeEle
         var mode = prefs.dashboard;
         infoPrefs=prefs;
         renderInfo(rawInfo);
-        speakerOn = prefs.speakerPlayer === true;
-        if (!speakerOn) speakerClear();
-        else if (data && layout && !saverUp) speakerRefresh();
         flag('data-dual', prefs.accentStyle !== 'mono');
         setAccents(prefs);
         setWeatherEffects(prefs.weatherEffects !== false, prefs.weatherMode);
@@ -2306,10 +2235,12 @@ function glassDate(d){
   function renderRec() {
     var rowEl = rowElOf('rec'), track = rowEl && rowEl.querySelector('.track');
     if (!track) return;
-    var list = items('rec'), tiles = '', note = esc(rowNote('rec', list));
+    var list = items('rec'), tiles = '', note = rowNote('rec', list);
     list.forEach(function (it, i) { tiles += TILE.rec(it, i); });
-    rowEl.querySelector('h2').innerHTML = esc(ROW_TITLES.rec) + (note ? '<span>' + note + '</span>' : '') +
-      '<em class="sort">' + esc(sortLabel('rec')) + '</em>';
+    var heading=rowEl.querySelector('h2');
+    heading.textContent=ROW_TITLES.rec;
+    if(note)appendText(heading,'span','',note);
+    appendText(heading,'em','sort',sortLabel('rec'));
     track.innerHTML = tiles;
     state.col.rec = 0;
     var tr = trackOf('rec');
@@ -2423,7 +2354,7 @@ function glassDate(d){
       var tiles = '';
       list.forEach(function (it, i) { var tile = TILE[kind](it, i); tiles += kind === 'dev' && dockMode === 'grouped' && !state.arranging ? groupedTile(tile,list,i) : tile; });
       var note = esc(rowNote(kind, list));
-      var section = '<section class="row"' + (unavail ? ' data-unavail="1"' : '') + (list.length ? '' : ' data-empty="1"') + (rowOff(kind) ? ' data-off="1"' : '') + ' data-row="' + ri + '" data-key="' + kind + '">' +
+      var section = '<section class="row"' + (unavail ? ' data-unavail="1"' : '') + (list.length ? '' : ' data-empty="1"') + (rowOff(kind) ? ' data-off="1"' : '') + ' data-row="' + ri + '" data-key="' + esc(kind) + '">' +
         '<h2>' + esc(ROW_TITLES[kind]) + (list.length && note ? '<span>' + note + '</span>' : '') +
         (kind === 'ha' && list.length && haShowHints && !state.arranging ? '<span id="haHint"></span>' : '') +
         '<em class="sort">' + esc(sortLabel(kind)) + '</em></h2>' +
@@ -2543,7 +2474,19 @@ function glassDate(d){
       img.className = (img.className ? img.className + ' ' : '') + 'dark-ico';
     }
   }, true);
+  // Accept same-origin paths and web images. Keep other schemes and credentials out.
+  function imageURL(value) {
+    if(typeof value!=='string'||!value||/[\x00-\x1f\x7f\\]/.test(value))return '';
+    if(/^\/(?!\/)/.test(value))return value;
+    if(!/^https?:\/\//i.test(value))return '';
+    try{
+      var u=new URL(value);
+      return u.username||u.password?'':u.href;
+    }catch(ignore){return ''}
+  }
   function appImgTag(src) {
+    src=imageURL(src);
+    if(!src)return '';
     return '<img' + (darkIconCache[src] ? ' class="dark-ico"' : '') + ' src="' + esc(src) + '" alt="">';
   }
   function appIcon(a) {
@@ -2586,7 +2529,7 @@ var appPaintId=0;function glassArt(a) {
 
   function appArt(a) {
     if (!cardsOn()) return glassArt(a);
-    return '<div class="card">' + (a.card ? '<img class="logo" src="' + esc(a.card) + '" alt="">' : appIcon(a)) + '</div>';
+    return '<div class="card">' + (imageURL(a.card) ? '<img class="logo" src="' + esc(imageURL(a.card)) + '" alt="">' : appIcon(a)) + '</div>';
   }
   // The first four of the folder's icons, as the tile that opens it.
   function folderIcon(inside) {
@@ -2638,7 +2581,7 @@ var appPaintId=0;function glassArt(a) {
     },
     dev: function (d, i) {
       if (d.btAudio) return bluetoothTile(d,i);
-      if (d.frostCount) return dockTile(d, i);
+      if (typeof d.frostCount==='number' && d.frostCount>0 && isFinite(d.frostCount)) return dockTile(d, i);
       if (d.tuner) return tunerTileHtml(d, i);
       var last = false;
       // AV and Component are inputs as HDMI is, with a connection of their own.
@@ -2706,7 +2649,8 @@ var appPaintId=0;function glassArt(a) {
     },
     rec: function (r, i) {
       var app = find(data.apps, r.app);
-      var pic = r.image ? ' style="background-image:url(\'' + esc(r.image.replace(/'/g, '%27')) + '\')"' : '';
+      var image=imageURL(r.image);
+      var pic = image ? ' style="background-image:url(\'' + esc(image.replace(/'/g, '%27')) + '\')"' : '';
       return '<div class="tile rec" data-c="' + i + '"><i class="pic"' + pic + '></i>' +
         '<div class="nm">' + esc(r.title) + '</div>' +
         '<div class="cat">' + esc(r.category || (app ? app.title : '')) + '</div></div>';
@@ -2781,7 +2725,7 @@ var appPaintId=0;function glassArt(a) {
   }
   function haFlashed(h) { return !!(haFlash[h.id] && haFlash[h.id].until > Date.now()); }
   function haTileClass(h, focused, held) {
-    var cls = 'tile ha dom-' + h.domain +
+    var cls = 'tile ha dom-' + String(h.domain||'').replace(/[^a-z0-9_]/gi,'') +
       (h.active ? ' is-on' : '') +
       (h.error ? ' err' : '') +
       (h.state === 'unavailable' ? ' unavail' : '') +
@@ -2819,10 +2763,10 @@ var appPaintId=0;function glassArt(a) {
   }
   function haTileTint(h) {
     if (!h || !h.active || h.error || h.domain !== 'light') return '';
-    if (h.rgb && h.rgb.length === 3 && h.colorMode !== 'color_temp') {
+    if (Array.isArray(h.rgb) && h.rgb.length === 3 && h.rgb.every(function(c){return typeof c==='number' && isFinite(c) && c>=0 && c<=255;}) && h.colorMode !== 'color_temp') {
       return 'rgb(' + h.rgb[0] + ',' + h.rgb[1] + ',' + h.rgb[2] + ')';
     }
-    if (typeof h.kelvin === 'number' && h.kelvin > 0) return haKelvinColor(h.kelvin);
+    if (typeof h.kelvin === 'number' && isFinite(h.kelvin) && h.kelvin > 0) return haKelvinColor(h.kelvin);
     return '';
   }
   function findHaTile(id) {
@@ -3026,7 +2970,7 @@ var appPaintId=0;function glassArt(a) {
     var rows = document.querySelectorAll('.row');
     for (var ri = 0; ri < rows.length; ri++) {
       if (previousRow !== undefined && ri !== previousRow && ri !== state.row) continue;
-      var rowEl = rows[ri], kind = rowEl.getAttribute('data-key'), active = !gearFocused && !(speakerIndex >= 0) && ri === state.row && state.bar < 0 && !state.rail;
+      var rowEl = rows[ri], kind = rowEl.getAttribute('data-key'), active = !gearFocused && ri === state.row && state.bar < 0 && !state.rail;
       // Written only where it changes: each write dirties the style the
       // layout reads below then wait on, every key (a G3, webOS 9.2.2).
       setClass(rowEl, 'row' + (rowEl.getAttribute('data-empty') ? ' empty' : '') + (rowEl.getAttribute('data-off') ? ' off-row' : '') + (active ? ' active' : '') + (active && state.held ? ' held-row' : ''));
@@ -3622,9 +3566,9 @@ var appPaintId=0;function glassArt(a) {
     } else if (showNoSignal) {
       sig.push(t('home.plate.noSignal', 'No picture coming in'));
     }
-    $('plSig').innerHTML = spans(sig);
+    renderSpans($('plSig'),sig);
     $('plMode').textContent = p.mode ? (p.mode.name || p.mode.display) : '';
-    $('plStrip').innerHTML = lightHtml(p);
+    renderLight($('plStrip'),p);
     $('plate').className = '';
   }
 
@@ -3641,13 +3585,23 @@ var appPaintId=0;function glassArt(a) {
     return sig;
   }
 
-  function spans(list) { return list.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join(''); }
-
-  function lightHtml(p) {
-    return p.mode && typeof p.light === 'number'
-      ? '<div><b>' + esc(p.oled ? t('home.plate.oledLight', 'OLED light') : t('home.plate.backlight', 'Backlight')) +
-        '</b>' + esc(p.light) + '</div>'
-      : '';
+  function appendText(parent,tag,cls,text) {
+    var el=document.createElement(tag);
+    if(cls)el.className=cls;
+    el.textContent=text==null?'':String(text);
+    parent.appendChild(el);
+    return el;
+  }
+  function renderSpans(el,list) {
+    el.textContent='';
+    list.forEach(function(text){appendText(el,'span','',text);});
+  }
+  function renderLight(el,p) {
+    el.textContent='';
+    if(!p.mode || typeof p.light!=='number')return;
+    var row=appendText(el,'div');
+    appendText(row,'b','',p.oled?t('home.plate.oledLight','OLED light'):t('home.plate.backlight','Backlight'));
+    row.appendChild(document.createTextNode(String(p.light)));
   }
 
   /*
@@ -3881,15 +3835,20 @@ var appPaintId=0;function glassArt(a) {
     }
     return (l.before ? l.before + ' ' : '') + text;
   }
-  function infoLinesHtml(lines, from, to) {
-    var html = '';
-    for (var i = from; i < to && i < lines.length; i++) {
-      var l = lines[i];
-      html += '<div class="info-line">' + (l.icon ? infoIcon(l.icon) : '') +
-        (l.label ? '<span class="info-label">' + esc(l.label) + '</span>' : '') +
-        '<span class="info-value">' + esc(infoValue(l)) + '</span></div>';
+  function appendReadings(parent,lines,from,to) {
+    var group=document.createDocumentFragment();
+    for(var i=from;i<to && i<lines.length;i++){
+      var l=lines[i],row=appendText(group,'div','info-line');
+      // infoIcon selects only fixed paths from INFO_ICONS.
+      if(typeof l.icon==='string' && l.icon)row.innerHTML=infoIcon(l.icon);
+      if(l.label)appendText(row,'span','info-label',l.label);
+      appendText(row,'span','info-value',infoValue(l));
     }
-    return html;
+    parent.appendChild(group);
+  }
+  function addBoardTitle(el,title,page) {
+    el.textContent=title||'';
+    if(page)appendText(el,'span','',page).id='boardPage';
   }
   var shownInfo = null;
   var infoPrefs={}, rawInfo=null;
@@ -3918,8 +3877,9 @@ var appPaintId=0;function glassArt(a) {
     var key = lines && lines.length ? JSON.stringify(lines) + new Date().toDateString() : '';
     if (key === shownInfo) return;
     shownInfo = key;
-    if (!key) { $('info').className = 'none'; $('info').innerHTML = ''; return; }
-    $('info').innerHTML = infoLinesHtml(lines, 0, lines.length);
+    if (!key) { $('info').className = 'none'; $('info').textContent = ''; return; }
+    $('info').textContent='';
+    appendReadings($('info'),lines,0,lines.length);
     $('info').className = '';
   }
 
@@ -3955,12 +3915,13 @@ var appPaintId=0;function glassArt(a) {
   var stripBoard = [], stripNews = [];
   function updateStrip() { renderStrip(stripBoard, stripNews); }
   function renderNews(items) { stripNews = items || []; updateStrip(); }
-  function newsHtml(items) {
-    var parts = [];
-    for (var i = 0; i < items.length; i++) {
-      parts.push('<span class="src">' + esc(items[i].source || '') + '</span>' + esc(items[i].title || ''));
-    }
-    return parts.join('<span class="sep">\u2022</span>');
+  function renderHeadlines(el,items) {
+    el.textContent='';
+    items.forEach(function(item,i){
+      if(i)appendText(el,'span','sep','•');
+      appendText(el,'span','src',item.source);
+      el.appendChild(document.createTextNode(item.title||''));
+    });
   }
   function startNewsRun() {
     if (newsWaiting) {
@@ -3981,7 +3942,7 @@ var appPaintId=0;function glassArt(a) {
       return showFlip(true);
     }
     run.style.opacity = '';
-    run.innerHTML = newsHtml(batch);
+    renderHeadlines(run,batch);
     run.style.width = '';
     // A whole number of pixels, a multiple of 6, so the run lasts a whole
     // number of milliseconds at 60 and 100 pixels a second and the text is not
@@ -4006,7 +3967,7 @@ var appPaintId=0;function glassArt(a) {
       newsItems = []; runBoard = []; newsWaiting = null; newsKey = ''; newsAt = 0;
       clearTimeout(flipTimer); flipTimer = null;
       $('news').className = 'none';
-      $('newsRun').innerHTML = '';
+      $('newsRun').textContent = '';
       stageClass();
       return;
     }
@@ -4031,11 +3992,11 @@ var appPaintId=0;function glassArt(a) {
     if (flipAt >= flipItems.length) return startNewsRun();
     var item = flipItems[flipAt++];
     function show() {
-      run.innerHTML = newsHtml([item]);
+      renderHeadlines(run,[item]);
       run.style.opacity = '1';
       flipTimer = setTimeout(function () { showFlip(false); }, newsFlipMs());
     }
-    if (first && !run.innerHTML) return show();
+    if (first && !run.firstChild) return show();
     run.style.opacity = '0';
     flipTimer = setTimeout(show, NEWS_FADE_MS);
   }
@@ -4043,9 +4004,9 @@ var appPaintId=0;function glassArt(a) {
   function drawBoardPage() {
     var pages = Math.ceil(board.lines.length / BOARD_PAGE);
     if (boardPage >= pages) boardPage = 0;
-    $('boardTitle').innerHTML = esc(board.title) +
-      (pages > 1 ? '<span id="boardPage">' + (boardPage + 1) + '/' + pages + '</span>' : '');
-    $('boardLines').innerHTML = infoLinesHtml(board.lines, boardPage * BOARD_PAGE, (boardPage + 1) * BOARD_PAGE);
+    addBoardTitle($('boardTitle'),board.title,pages>1?(boardPage+1)+'/'+pages:'');
+    $('boardLines').textContent='';
+    appendReadings($('boardLines'),board.lines,boardPage*BOARD_PAGE,(boardPage+1)*BOARD_PAGE);
     slideLongLines($('boardLines'));
   }
   /*
@@ -4056,8 +4017,10 @@ var appPaintId=0;function glassArt(a) {
   function boardWidth() {
     var probe = document.createElement('div');
     probe.id = 'boardMeasure';
-    probe.innerHTML = '<div id="boardTitle">' + esc(board.title) + '<span id="boardPage">0/0</span></div>' +
-      infoLinesHtml(board.lines, 0, board.lines.length);
+    var heading=appendText(probe,'div');
+    heading.id='boardTitle';
+    addBoardTitle(heading,board.title,'0/0');
+    appendReadings(probe,board.lines,0,board.lines.length);
     $('board').appendChild(probe);
     var w = Math.ceil(probe.offsetWidth) + 2;
     $('board').removeChild(probe);
@@ -4084,8 +4047,11 @@ var appPaintId=0;function glassArt(a) {
       // Out over 30% of the run and back over 30%, so a run is over / 12 seconds.
       var secs = Math.max(4, Math.min(8, over / 12)).toFixed(2);
       label.className += ' sliding';
-      label.innerHTML = '<span class="slide" style="-webkit-animation:' + name + ' ' + secs + 's linear infinite;animation:' +
-        name + ' ' + secs + 's linear infinite">' + label.innerHTML + '</span>';
+      var slide=document.createElement('span');
+      slide.className='slide';
+      slide.style.webkitAnimation=slide.style.animation=name+' '+secs+'s linear infinite';
+      while(label.firstChild)slide.appendChild(label.firstChild);
+      label.appendChild(slide);
     }
   }
   function turnBoard() {
@@ -4148,7 +4114,8 @@ var appPaintId=0;function glassArt(a) {
   var toastTimer = null;
   function toast(main, detail) {
     var el = $('toast');
-    el.innerHTML = esc(main) + (detail ? '<small>' + esc(detail) + '</small>' : '');
+    el.textContent=main||'';
+    if(detail)appendText(el,'small','',detail);
     el.className = 'show';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.className = ''; }, 3600);
@@ -4880,8 +4847,8 @@ var appPaintId=0;function glassArt(a) {
     if (!layout || layout.picture !== true || !p) return setPreviewState('on');
     var sig = p.signal ? signalParts(p.signal) : [];
     $('pvMode').textContent = p.mode ? (p.mode.name || p.mode.display) : '';
-    $('pvLight').innerHTML = lightHtml(p);
-    $('pvSig').innerHTML = spans(sig);
+    renderLight($('pvLight'),p);
+    renderSpans($('pvSig'),sig);
     setPreviewState('on' + (p.mode || sig.length ? ' info' : ''));
   }
 
@@ -4919,8 +4886,8 @@ var appPaintId=0;function glassArt(a) {
     if (tilePreview.blank || !$('preview').className || iptv.player.open) return;
     var fmt = iptv.formatText();
     $('pvMode').textContent = t('home.tv.stream', 'Internet stream');
-    $('pvLight').innerHTML = '';
-    $('pvSig').innerHTML = spans(fmt);
+    $('pvLight').textContent = '';
+    renderSpans($('pvSig'),fmt);
     setPreviewState('on' + (!iptv.guide.open && layout.picture === true && fmt.length ? ' info' : ''));
   }
   function startTvPreview(target) {
@@ -5323,7 +5290,7 @@ var appPaintId=0;function glassArt(a) {
     finder.tv = [];
     $('query').blur();
     $('query').value = '';
-    $('hits').innerHTML = '';
+    $('hits').textContent = '';
     // Opened from the guide, Back leaves it for the rows: the rail may have no search of its own.
     state.rail = !finder.tvOnly;
     stageClass();
@@ -5532,7 +5499,7 @@ var appPaintId=0;function glassArt(a) {
         chips += '<span class="chip" data-c="' + c + '">' + (a.icon ? appImgTag(a.icon) : '<span class="mono">' + esc(String(a.title).charAt(0)) + '</span>') +
           '<span class="nm">' + esc(a.title) + '</span></span>';
       });
-      html += '<div class="hit" data-r="' + i + '"><div class="poster">' + (hit.poster ? '<img src="' + esc(hit.poster) + '" alt="">' : mono) + '</div>' +
+      html += '<div class="hit" data-r="' + i + '"><div class="poster">' + (imageURL(hit.poster) ? '<img src="' + esc(imageURL(hit.poster)) + '" alt="">' : mono) + '</div>' +
         '<div class="info"><div class="ttl">' + esc(hit.title) + '</div><div class="meta">' + meta.map(function (m) { return m.yr ? '<span class="yr">' + esc(m.yr) + '</span>' : '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
         '<div class="where">' + chips + '</div></div></div>';
     });
@@ -5895,185 +5862,15 @@ var appPaintId=0;function glassArt(a) {
 
   // ---------------------------------------------------------------- input
 
-// The host supplies speaker snapshots and handles transport commands.
-function playerCaption(root){
-  const box=root.querySelector('.np-copy'),line=document.createElement('span');
-  const title=root.querySelector('#np-title'),artist=root.querySelector('#np-album');
-  line.className='np-caption';box.appendChild(line);line.appendChild(title);line.appendChild(artist);
-  let animation=null,previous='',frame=0;
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  function measure(){
-    frame=0;
-    const width=box.clientWidth;
-    const key=JSON.stringify([title.textContent,artist.textContent,width,reduced.matches]);
-    if(previous===key)return;
-    previous=key;
-    if(animation)animation.cancel();
-    animation=null;
-    box.classList.remove('np-truncated');
-    box.title=[title.textContent,artist.textContent].filter(Boolean).join(' · ');
-    const distance=line.scrollWidth-width;
-    if(!width||distance<=1)return;
-    if(reduced.matches||!line.animate){box.classList.add('np-truncated');return}
-    // Read once after a pause, hold the end, then fade quietly back to the title.
-    const travel=Math.max(3600,distance*55),duration=travel+3400,end='translateX(-'+distance+'px)';
-    animation=line.animate([
-      {transform:'translateX(0)',opacity:1,offset:0},
-      {transform:end,opacity:1,offset:travel/duration},
-      {transform:end,opacity:1,offset:(travel+2400)/duration},
-      {transform:end,opacity:0,offset:(travel+2899)/duration},
-      {transform:'translateX(0)',opacity:0,offset:(travel+2900)/duration},
-      {transform:'translateX(0)',opacity:1,offset:1}
-    ],{delay:4000,duration,easing:'linear'});
-  }
-  function schedule(){if(!frame)frame=setTimeout(measure,0)}
-  if(window.ResizeObserver)new ResizeObserver(schedule).observe(box);
-  if(document.fonts)document.fonts.ready.then(()=>{previous='';schedule()});
-  if(reduced.addListener)reduced.addListener(schedule);
-  return schedule;
-}
-function frostPlayer(root, command) {
-  var keys = root.querySelectorAll('button'), active = null, timer = null;
-  var enabled = true, latest = [], progressMotion=null;
-  function stopProgress(){
-    clearInterval(timer);
-    if(progressMotion)progressMotion.cancel();
-    progressMotion=null;
-  }
-  var scheduleCaption=playerCaption(root);function setEnabled(value) {
-    enabled = !!value;
-    if (!enabled) {
-      stopProgress();
-      root.hidden = true;
-    } else update(latest);
-  }
-  function el(id) { return root.querySelector('#np-' + id); }
-  function tick() {
-    var a = active.attributes, length = a.media_duration;
-    var since = Date.parse(a.media_position_updated_at);
-    var elapsed = active.state === 'playing' && isFinite(since) ? Math.max(0, Date.now() - since) / 1000 : 0;
-    var pos = Math.min(length, Math.max(0, a.media_position + elapsed));
-    el('fill').style.transform = 'scaleX(' + pos / length + ')';
-    el('fill').parentNode.style.setProperty('--played',100 * pos / length + '%');
-    return pos;
-  }
-  function update(speakers) {
-    latest = speakers;
-    if (!enabled) return;
-    var playing = null, paused = null;
-    speakers.forEach(function (s) {
-      var a = s.attributes || {};
-      if (!a.media_title || a.device_class === 'tv' ||
-          (a.media_content_type && !/^(music|audio|track|playlist)$/.test(a.media_content_type))) return;
-      if (s.state === 'playing' && (!playing || (active && active.entity_id === s.entity_id))) playing = s;
-      if (s.state === 'paused' && active && active.entity_id === s.entity_id) paused = s;
-    });
-    active = playing || paused;
-    stopProgress();
-    root.hidden = !active;
-    if (!active) return;
-    var a = active.attributes, running = active.state === 'playing';
-    el('room').textContent = [a.friendly_name, running ? '' : 'Paused'].filter(Boolean).join('  ·  ');
-    if(el('title').textContent!==a.media_title)el('title').textContent=a.media_title;
-    if(el('album').textContent!==(a.media_artist||''))el('album').textContent=a.media_artist||'';scheduleCaption();
-    keys[1].setAttribute('aria-label',running ? 'Pause' : 'Play');
-    el('symbol').setAttribute('d',running ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M6 3l15 9-15 9z');
-    el('time').hidden = !(a.media_duration > 0 && typeof a.media_position === 'number' && isFinite(a.media_position));
-    if (!el('time').hidden) {
-      var pos=tick(),fill=el('fill'),remaining=a.media_duration-pos;
-      if(running && remaining>0){
-        if(fill.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-          progressMotion=fill.animate([{transform:fill.style.transform},{transform:'scaleX(1)'}],
-            {duration:remaining*1000,easing:'linear',fill:'forwards'});
-        }else timer=setInterval(tick,1000);
-      }
-    }
-  }
-  for (var i=0;i<keys.length;i++) (function (index) {
-    keys[index].onclick = function () {
-      if (enabled && active) command(active.entity_id, ['media_previous_track',active.state === 'playing' ? 'media_pause' : 'media_play','media_next_track'][index]);
-    };
-  })(i);
-  return {update:update, keys:keys, setEnabled:setEnabled};
-}
-
-  var speakerRoot = $('np'), speaker = frostPlayer(speakerRoot, speakerCommand);
-  var speakerIndex = -1, speakerOn = false, speakerBusy = false, speakerRead = null;
-  var speakerBase = 'http://127.0.0.1:18472';
-  function speakerFocus(i) {
-    if (speakerIndex === i) return;
-    speakerIndex = i;
-    for (var j=0;j<3;j++) speaker.keys[j].className = j === i ? 'chosen' : '';
-    if (i < 0) $('stage').removeAttribute('data-audio-focus');
-    else $('stage').setAttribute('data-audio-focus','');
-    if (data && layout) applyFocus(true,true);
-  }
-  function speakerClear() {
-    if (speakerRead) { speakerRead.abort(); speakerRead = null; }
-    speaker.update([]);
-    speakerFocus(-1);
-  }
-  function speakerRefresh() {
-    if (!speakerOn || document.hidden || document.documentElement.classList.contains('resting') ||
-        iptv.guide.open || iptv.player.open) return speakerClear();
-    if (speakerRead || speakerBusy) return;
-    var x = speakerRead = new XMLHttpRequest();
-    x.open('GET',speakerBase+'/player',true);
-    x.timeout=4500;
-    x.onloadend=function(){
-      if (x !== speakerRead) return;
-      speakerRead=null;
-      var s=null;
-      if(x.status===200) try{s=JSON.parse(x.responseText);}catch(e){}
-      speaker.update(s ? [s] : []);
-      if(speakerRoot.hidden) speakerFocus(-1);
-      if (s) for (var j=0;j<3;j++) speaker.keys[j].disabled = !(s.attributes.supported_features & [16,s.state==='paused'?16384:1,32][j]);
-    };
-    x.send();
-  }
-  function speakerCommand(id,action) {
-    if (speakerBusy || speakerRoot.hidden || !speakerOn) return;
-    speakerBusy=true;
-    var x=new XMLHttpRequest();
-    x.open('POST',speakerBase+'/playback/'+encodeURIComponent(id)+'/'+action,true);
-    x.timeout=6000;
-    x.onloadend=function(){
-      speakerBusy=false;
-      if(x.status!==200) toast('Speaker unavailable');
-      setTimeout(speakerRefresh,550);
-    };
-    x.send();
-  }
-  var gearOrigin=-1, gearFocused=false;
+  var gearFocused=false;
   window.frostGearFocus=function(active){
     if(gearFocused===active)return;
     gearFocused=active;
     if(active){
       clearTimeout(okTimer);okDownAt=0;
-      if(speakerIndex>=0){gearOrigin=speakerIndex;speakerFocus(-1);return}
     }
     if(data&&layout)applyFocus(true,true);
   };
-  window.returnToPlayer=function(left){
-    if(!speakerRoot.hidden && (left || gearOrigin>=0)) speakerFocus(left?2:gearOrigin);
-    gearOrigin=-1;
-  };
-  function speakerKey(k,repeat) {
-    if (speakerRoot.hidden || state.arranging || state.rail || state.bar>=0 || recents.open || folder.open || haCard.isOpen()) return false;
-    if (speakerIndex<0) {
-      if (k!==KEY.down) return false;
-      var next=nextShown(state.row+1,1);
-      if (next>=0 && next<layout.rows.length && shown(next)) return false;
-      speakerFocus(1);
-    } else if (k===KEY.up || k===KEY.back) speakerFocus(-1);
-    else if (k===KEY.left || k===KEY.right) speakerFocus(Math.max(0,Math.min(2,speakerIndex+(k===KEY.left?-1:1))));
-    else if (k===KEY.ok) { if (!repeat) speaker.keys[speakerIndex].click(); }
-    else if (k!==KEY.down) {speakerFocus(-1);return false;}
-    return true;
-  }
-  speakerRoot.addEventListener('click',function(e){e.stopPropagation();});
-  document.addEventListener('visibilitychange',function(){if(document.hidden)speakerClear();});
-
   function onKeyDown(e) {
     if (saverUp) {
       e.preventDefault();
@@ -6167,15 +5964,13 @@ function frostPlayer(root, command) {
     }
     if (layoutBusy) { e.preventDefault(); return; }
     var k = e.keyCode;
-    if((k===KEY.down || (k===KEY.right && speakerIndex===2)) &&
+    if(k===KEY.down &&
         !state.arranging && !state.rail && state.bar<0 && !recents.open && !folder.open && !haCard.isOpen() && !$('quickGear').hidden){
       var below=nextShown(state.row+1,1);
-      if(speakerIndex>=0 || (speakerRoot.hidden && (below>=layout.rows.length || !shown(below)))){
-        gearOrigin=speakerIndex;
+      if(below>=layout.rows.length || !shown(below)){
         $('quickGear').focus();e.preventDefault();return;
       }
     }
-    if (speakerKey(k,okRepeat || e.repeat)) { e.preventDefault(); return; }
     if (k === KEY.ok) {
       // Acted on at release, unless held: a long press arranges.
       e.preventDefault();
@@ -6272,7 +6067,6 @@ function frostPlayer(root, command) {
   }
   // Focuses the tile under the pointer, without moving its row.
   function hoverTile(target) {
-    if (speakerIndex>=0 && !speakerRoot.contains(target)) speakerFocus(-1);
     if (layoutBusy || !data || !layout) return;
     if (iptv.player.open) return iptv.playerPointer(target);
     if (iptv.guide.open) return iptv.guidePointer(target);
@@ -6528,7 +6322,7 @@ function frostPlayer(root, command) {
   var FROST_TINT_CSS = "#stage[data-landscape]:not([data-neutral]) #hm #ice stop," +
       "#stage[data-landscape]:not([data-neutral]) #hm #glint stop {stop-color:rgb(@ink@)}" +
       "#stage[data-landscape]:not([data-neutral]) #hm #ice stop:nth-child(2){stop-color:rgb(@edge@);stop-opacity:.51}" +
-      "#stage[data-landscape]:not([data-neutral]) #board,#stage[data-landscape]:not([data-neutral]) #rbat:not(.none),#stage[data-landscape]:not([data-neutral]) #weather[data-sun]:before,#stage[data-landscape]:not([data-neutral]) #mer,#stage[data-landscape]:not([data-neutral]) #np," +
+      "#stage[data-landscape]:not([data-neutral]) #board,#stage[data-landscape]:not([data-neutral]) #rbat:not(.none),#stage[data-landscape]:not([data-neutral]) #weather[data-sun]:before,#stage[data-landscape]:not([data-neutral]) #mer," +
       "#stage[data-landscape]:not([data-neutral]) #rows .dev .dico,#stage[data-landscape]:not([data-neutral]) #rows .input-link," +
       "#stage[data-landscape]:not([data-neutral]) #wxIcon svg,#stage[data-landscape]:not([data-neutral]) #info svg {color:rgba(@ink@,.84)}" +
       "@supports ((-webkit-background-clip:text) or (background-clip:text)) and (background:linear-gradient(155deg,rgba(229,239,255,.66),rgba(255,255,255,.8))) {" +
@@ -6694,12 +6488,11 @@ function frostPlayer(root, command) {
        function tint(selectors,rules){return selectors.split(',').map(function(s){return dual+s;}).join(',')+'{'+rules+'}'}
        var accentRules=
          tint('#rows .app.focus .frost svg','color:rgb(@selected@);opacity:1')+
-         tint('#rbat:not(.none),#board .info-value,#np-title,#np-album,#np .np-keys button','color:rgb(@ink@)')+
+         tint('#rbat:not(.none),#board .info-value','color:rgb(@ink@)')+
          tint('#rows .dev[data-category]:before','color:rgb(@ink@);-webkit-text-fill-color:currentColor;opacity:.74')+
-         tint('#np-album','opacity:.74')+
          tint('#wxIcon svg,#rbat svg','color:rgb(@weather@)')+
          tint('#rbat.critical svg','color:#ff995c')+
-         tint('#rows .dev.focus .dico,#rows .dev.focus .input-link,#np-fill,#np .np-keys button.chosen,#np .np-keys button:hover,#np .np-keys button:focus','color:rgb(@accent@);opacity:1');
+         tint('#rows .dev.focus .dico,#rows .dev.focus .input-link','color:rgb(@accent@);opacity:1');
 
        accentRules+='#stage[data-landscape][data-dual]:not([data-neutral]) #hm #ice stop:first-child{stop-color:rgb(@selected@)}'+
          '#stage[data-landscape][data-dual]:not([data-neutral]) #rows .app .tileBase{stop-color:rgb(@ink@)}'+
@@ -8281,7 +8074,6 @@ function frostPlayer(root, command) {
   }
   function showReadings(view) {
     rest(!!view.covered);
-    if (view.covered) speakerClear(); else speakerRefresh();
     saverUp = !!(view.covered && view.saver);
     refreshBluetooth(view.covered);
     renderInfo(view.info || null);
