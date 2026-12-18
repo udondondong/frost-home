@@ -10,46 +10,45 @@ The Balanced layout picks up colours from the Landscape wallpapers. Each scene s
 
 ## Weather effects
 
-Choose **Automatic** to follow the weather reported by Glasshouse. You can also pick Rain or Snow, or switch effects off in the gear menu.
+Snow settles gradually on app icons and the music progress line. Choose **Automatic** to follow the weather reported by Glasshouse. You can also pick Rain or Snow, or switch effects off in the gear menu.
 
 | Rain | Snow |
 | --- | --- |
 | [![Rain over the lake at sunset](previews/rain.png)](previews/rain.png) | [![Snow in the afternoon](previews/snow.png)](previews/snow.png) |
 
-## Music player · source preview
-
-The published 1.2.1 ZIP does not include music controls. To try them, download the source from this branch and create a ZIP with only `index.html`, `launcher.json`, `settings.html` and `LICENSE` at the root. Upload it under **Home → Launchers → Custom**. Keep `bridge.cjs` separate.
-
-When music starts on a supported speaker, Frost Home shows the title, artist and progress below the inputs. Use the remote to pause, resume or skip tracks when the speaker supports those controls.
+## Music player
 
 ![Playback controls, track, artist and progress below the inputs](previews/music.png)
 
-### Set up music controls
+The optional music player needs Glasshouse launcher kit 6 or later and Home Assistant. It starts off. Earlier kits hide the music controls and keep the rest of Home available.
 
-Music is off by default. It requires the **Home Assistant integration in Glasshouse** and a separate [Frost speaker bridge](bridge.cjs) on the TV. The launcher ZIP alone cannot control speakers. You can use the rest of Frost Home without either dependency.
+1. Connect Glasshouse to Home Assistant. Add each speaker or group you want to control to the **Home Assistant bar** in Glasshouse and allow playback controls. Add the group itself if you want to control the whole group.
+2. Open the gear in Frost Home and turn on **Music player**. Pick a mode with Left or Right.
+3. Play a track that reports a title. Frost Home shows its title and artist, with a progress line when timing is available. Play, pause and skip depend on the controls the player reports.
 
-1. Connect Glasshouse to Home Assistant. In Home Assistant, play a track and check that the speaker or group reports the track title and supports playback controls. If a group is missing, add its media player to the Glasshouse Home Assistant bar with controls enabled.
-2. On a rooted TV with the Glasshouse server installed, the bridge uses the existing Glasshouse connection. It needs the server’s internal `haentity` and `habar` modules and the local dashboard on port 8080. Keep Home Assistant credentials out of the launcher. The bridge can discover speaker entities outside the bar and excludes TVs and entries with controls disabled.
-3. For a temporary test, copy `bridge.cjs` to its own folder on the TV and run `node bridge.cjs` there over SSH. Skip this step if the matching bridge is already running. It listens only on the TV’s loopback address on port 18473. Keep the session open while testing. Ctrl+C stops the test service.
-4. Open **Home settings → Music player** and switch it on. Choose a mode and use Left or Right to select a device when prompted.
+- **Automatic** favours an active group, then an individual player.
+- **Preferred group** follows the chosen player while it plays, even when it reports no group members. Otherwise it falls back to Automatic.
+- **Specific speaker** follows only the selected player.
 
-- **Automatic** follows an active group first, then an individual speaker.
-- **Preferred group** lets you identify a group by name even if Home Assistant reports it as a speaker. When it stops playing, Automatic takes over.
-- **Specific speaker** follows only the selected device. The player stays hidden when that speaker is idle.
+**Speaker name** in the gear menu shows the playback destination below the progress line by default. Switch it off to hide the label.
 
-If you see **Service offline**, check the bridge and reopen Home settings. If you see **No speakers**, check the Home Assistant connection and the speaker permissions. Switching off the player hides the controls and leaves your music playing.
+Only bar entries appear in the picker. A group member listed in track details needs its own bar entry for individual control. Home Assistant may report a track change a few seconds late. Switching the player off hides it and leaves playback alone.
+
+If no players appear, check the bar and your Home Assistant connection. If controls fail, check the permissions for that bar entry. No additional TV service or SSH setup is needed.
 
 All screenshots use sample data and the Landscape wallpapers by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The wallpapers are separate from the ZIP and code licence.
 
 ## Install
 
-1. Use Glasshouse 0.180.0 or later. Download [Frost Home 1.2.1](https://github.com/udondondong/frost-home/releases/download/v1.2.1/frost-home-v1.2.1.zip).
+1. Use Glasshouse 0.180.0 or later. Download [Frost Home 1.2.2](https://github.com/udondondong/frost-home/releases/download/v1.2.2/frost-home-v1.2.2.zip).
 2. In the Glasshouse web dashboard, open **Home → Launchers → Custom**, upload the ZIP and choose Frost Home.
 3. Choose your wallpaper and arrange your apps in Glasshouse. Switch back to Glasshouse Home or LG Home from the same tab.
 
 ## Customising Home
 
 Select the gear in the bottom right to open **Home settings** over your wallpaper. The panel picks up the colours of the current scene. Use the remote to switch layouts, change how inputs are grouped, show AirPlay or the remote battery, and choose a weather effect. Changes appear on Home as you go.
+
+For the Landscape set, choose **Wallpaper → Automatic** to follow the TV clock, or select Morning, Afternoon, Sunset, Night or Late night. The clock keeps the current time. Glasshouse controls whether wallpapers crossfade.
 
 ![Frost Home settings open over the sunset scene, with Balanced layout and Grouped inputs selected](previews/settings.png)
 
@@ -71,6 +70,6 @@ Home Assistant is optional. Send up to four labelled values through Glasshouse H
 
 Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT licence. The launcher uses Glasshouse assets, fonts, APIs and the injected launcher kit. The kit supplies heartbeat readings and keeps the IPTV guide flag current. Glasshouse API changes may affect compatibility.
 
-The new speaker modes have been tested with simulated speakers. Testing on a physical TV is still pending.
+Native playback has been tested with simulated speakers using launcher kit 6. Physical speaker testing is pending.
 
 Launcher code is MIT licensed. App names and marks belong to their respective owners. Independent community project.

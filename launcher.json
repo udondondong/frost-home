@@ -1,6 +1,6 @@
 {
   "name": "Frost Home",
-  "version": "1.2.1-preview.1",
+  "version": "1.2.2",
   "author": "udondondong",
   "license": "MIT",
   "description": "A translucent clock, wallpaper colours and seven monochrome apps per row.",
@@ -311,8 +311,8 @@
         "fr": "Lecteur audio"
       },
       "help": {
-        "en": "Requires Home Assistant and the Frost speaker bridge on this TV.",
-        "fr": "Nécessite Home Assistant et le service audio Frost sur ce téléviseur."
+        "en": "Requires launcher kit 6 and speakers on the Glasshouse Home Assistant bar.",
+        "fr": "Nécessite le kit 6 et des enceintes dans la barre Home Assistant de Glasshouse."
       }
     },
     {
