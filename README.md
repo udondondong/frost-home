@@ -4,27 +4,9 @@ Frost Home is a launcher for [Glasshouse](https://github.com/rorygallagher2024/g
 
 ## From morning to late night
 
-Here’s the Balanced layout with the Landscape wallpaper set. The clock and icons pick up colours from each scene. The night and late-night views share a wallpaper, with different accents based on the time.
+The Balanced layout picks up colours from the Landscape wallpapers. Each scene shows its primary and accent colours above the screen. Night and late night share the same photo, with the accent shifting from blue to soft violet.
 
-**Morning · 08:32**
-
-[![Morning over the lake](previews/morning.png)](previews/morning.png)
-
-**Afternoon · 14:32**
-
-[![Afternoon light on the mountains](previews/afternoon.png)](previews/afternoon.png)
-
-**Sunset · 18:32**
-
-[![Sunset with warm accents and sample indoor readings](preview.png)](preview.png)
-
-**Night · 22:32**
-
-[![Night with blue accents](previews/night.png)](previews/night.png)
-
-**Late night · 02:32**
-
-[![Late night with muted violet accents](previews/late-night.png)](previews/late-night.png)
+[![Frost Home from morning to late night, with primary and accent colour swatches and hex codes for each of the five scenes](five-scenes.png)](five-scenes.png)
 
 ## Weather effects
 
