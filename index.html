@@ -1,6 +1,67 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en" data-spacing="balanced">
+<head><style>
+       #rows .app .frost::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0}
+       #rows .app.focus .frost::before{opacity:1}
+       #rows .app .frost svg{position:relative}
+       @media(prefers-reduced-motion:no-preference){
+         #rows .app .frost svg{transition:color 180ms ease,opacity 180ms ease}
+         #rows .app .frost::before{transition:opacity 180ms ease}
+       }
+       @media(prefers-reduced-motion:no-preference){
+         body:not(.no-crossfade) .treeCrown{transition:opacity 2.4s ease}
+         #stage[data-scene-fade] #rows .app .frost svg,
+         #stage[data-scene-fade] #wxIcon svg,#stage[data-scene-fade] #rbat svg,
+         #stage[data-scene-fade] #np-fill,#stage[data-scene-fade] #quickGear,
+         #stage[data-scene-fade] #rows .dev[data-category]:before{transition:color 2.4s ease}
+         #stage[data-scene-fade] #hm stop,#stage[data-scene-fade] .tileBase{transition:stop-color 2.4s ease}
+       }
+       @media(prefers-reduced-motion:reduce){#wall .layer{transition:none}}
+     </style><style>
+ #stage #when #date #dateText{font-weight:400}
+ html[lang="fr"] #stage #when #date #dateText{text-transform:uppercase}
+ #stage[data-solid-clock] #hm svg .solidDigits{display:inline}
+ html[data-spacing] #stage:not(.alternative) #when #date{min-width:245px;flex-shrink:0}
+ html[data-spacing="current"] #when{--clock-width:490px}
+ html[data-spacing="balanced"] #when{--clock-width:449px}
+ html[data-spacing="quiet"] #when{--clock-width:398px}
+ html[data-spacing] #stage:not(.alternative) #when #hm{flex:0 0 var(--clock-width);min-width:0}
+ html[data-spacing] #stage:not(.alternative) #when #date{transform:translateX(calc(var(--clock-width)*var(--clock-shift,0)))}
+ @media(prefers-reduced-motion:no-preference){
+   html[data-spacing] #when #date{transition:transform 300ms cubic-bezier(.25,.1,.25,1)}
+ }
+ /* The preview scales a fixed 1080px stage to the viewport. */
+ html[data-spacing] #stage:not(.alternative){--home-edge:112px}
+ /* Raise the bottom-aligned header while leaving the wallpaper and rows fixed. */
+ html[data-spacing] #stage:not(.alternative) #now{height:364px;padding-left:var(--home-edge);padding-right:var(--home-edge)}
+ #stage:not(.alternative) #now[data-tree] #info:not(.none),
+ #stage:not(.alternative) #now[data-tree] #info:not(.none)~#weather,
+ #stage:not(.alternative) #now[data-tree] #info:not(.none)~#board{transform:var(--tree-shift,none)}
+ /* Keep the clock's stroke inset and the first heading's letter bearing on the same guide. */
+ html[data-spacing] #stage:not(.alternative)[data-small-dock="grouped"] #rows .row[data-key="dev"] .wrap{
+   margin-left:calc(var(--home-edge) - 22px)
+ }
+ html[data-spacing] #stage:not(.alternative)[data-small-dock="grouped"] #rows .dev[data-category]:first-child:before{left:0}
+ /* Align visible ink, allowing for the inset of the 36px gear inside its 68px target. */
+ html[data-spacing] #stage:not(.alternative)[data-dashboard] #wxTemp{padding-right:0}
+ html[data-spacing] #stage:not(.alternative) #quickGear{right:calc(var(--home-edge) - 18px);padding:0}
+ html[data-spacing] #stage #rows{transform:translateY(-21.6px)}
+ #stage[data-dashboard] #when #date #rbat:not(.none){
+   opacity:.79;font:500 26px/1.17 'Outfit',sans-serif;
+   margin-left:17px;align-self:baseline;transform:translateY(-2px)
+ }
+ #stage[data-dashboard] #when #date #rbat #rbatPct{font-weight:inherit}
+ #stage[data-dashboard] #when #date #rbat:not(.none) svg{
+   width:27px;height:27px;vertical-align:-.16em;margin-right:5px
+ }
+ html[data-spacing="balanced"] #stage:not(.alternative) #when{max-width:43%;transform:translateY(-6px)}
+ html[data-spacing="balanced"] #stage:not(.alternative) #when #date{margin:0 0 -3px 32px;font-size:31px}
+ html[data-spacing="current"] #stage:not(.alternative) #hm svg{height:160px}
+ html[data-spacing="balanced"] #stage:not(.alternative) #hm svg{height:146px}
+ html[data-spacing="quiet"] #stage:not(.alternative) #when{max-width:40%;transform:translateY(9px)}
+ html[data-spacing="quiet"] #stage:not(.alternative) #when #date{margin:0 0 -4px 29px}
+ html[data-spacing="quiet"] #stage:not(.alternative) #hm svg{height:130px}
+ </style>
 <meta charset="utf-8">
 <!-- Home runs on localhost, and some providers answer 204 to a stream asked for
      with that Referer. Sent with none, those channels play. -->
@@ -831,7 +892,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 #when #clock{white-space:nowrap;display:flex;align-items:flex-end;line-height:1;font-size:144px;text-shadow:none}
 #hm{display:block;line-height:0)}
 #hm svg{display:block;max-width:100%;height:auto}
-#when #date{order:1;margin:16px 0 0 0;font:600 30px/1.17 'Outfit',sans-serif;letter-spacing:normal;color:rgba(249,252,255,.88);text-shadow:none}
+#when #date{order:1;margin:16px 0 0 0;font:400 30px/1.17 'Outfit',sans-serif;letter-spacing:normal;color:rgba(249,252,255,.88);text-shadow:none}
 #mer{color:rgba(243,248,255,0.85098);font-size:32px;letter-spacing:-1px;margin:0 0 3px 9px}
 .clock-right #when,.alternative:not(.clock-left):not(.clock-center) #when{align-items:flex-end}
 .clock-center #when{align-items:center}
@@ -851,10 +912,10 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
  #dateText{
  display:inline-block;
 }
-#dateText,#stage #rows .row h2,#stage #rows .dev .nm,#stage #rows .dev .path,#stage #rows .dev .st,#stage #info .info-line{color:#edf5ff;-webkit-text-fill-color:currentColor}
+#dateText,#stage #rows .row h2,#stage #rows .dev .nm,#stage #rows .dev .path,#stage #rows .dev .st,#stage #wxTemp,#stage #wxCond,#stage #info .info-line{color:#edf5ff;-webkit-text-fill-color:currentColor}
 #stage #rows .row h2 span,#stage #info .info-line span,#stage #rows .dev .st span{color:inherit;-webkit-text-fill-color:currentColor}
 @supports ((-webkit-background-clip:text) or (background-clip:text)) and (background:linear-gradient(155deg,rgba(229,239,255,.66),rgba(255,255,255,.8))) {
-#dateText,#stage #rows .row h2,#stage #rows .dev .nm,#stage #rows .dev .path,#stage #rows .dev .st,#stage #info .info-line{
+#dateText,#stage #rows .row h2,#stage #rows .dev .nm,#stage #rows .dev .path,#stage #rows .dev .st,#stage #wxTemp,#stage #wxCond,#stage #info .info-line{
  background:linear-gradient(155deg,rgba(229,239,255,0.65882),rgba(255,255,255,0.79608) 42%,rgba(237,245,255,0.61961) 75%,rgba(255,255,255,0.73725));
  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
  text-shadow:none
@@ -885,11 +946,181 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
 #stage[data-solid-clock] #hm svg>rect{display:none}
 #stage[data-instant] #rows .app .frost,
 #stage[data-instant] #rows .row[data-key="dev"] .tile.dev{transition:none}
-</style></head>
+
+#stage[data-small-dock]:not(.arranging) #rows .row[data-key="dev"] .tile.dev{
+ width:auto;max-width:360px;margin:0 60px 0 0;padding:30px 0 36px;min-height:110px;justify-content:flex-start;
+ background:none!important;box-shadow:none!important;outline:none
+}
+#stage[data-small-dock]:not(.arranging) #rows .dev .dhead{justify-content:center;align-items:center;width:100%}
+#stage[data-small-dock]:not(.arranging) #rows .dev .dico{
+ width:40px;height:40px;margin:0 12px 0 0;display:flex;align-items:center;justify-content:center;
+ font:400 26px Outfit,sans-serif
+}
+#stage[data-small-dock]:not(.arranging) #rows .dev .dico svg{width:100%;height:100%}
+#stage[data-small-dock]:not(.arranging) #rows .dev .dtx{position:relative;min-width:0;flex:0 1 auto}
+#stage[data-small-dock]:not(.arranging) #rows .dev .path{position:absolute;top:100%;left:0;max-width:100%;font-size:18px}
+#stage[data-small-dock]:not(.arranging) #rows .dev.dock-summary .dico,
+#stage[data-small-dock]:not(.arranging) #rows .dev.frost-group .dico{width:auto;margin:0;font-size:23px}
+#stage[data-small-dock] #rows .dev.dock-summary .dtx{display:none}
+#stage[data-small-dock] #rows .dev.dock-summary .dico .port-mark{width:36px;height:36px;margin-right:10px}
+#stage[data-small-dock]:not(.arranging) #rows .dev.frost-group:not(.focus) .dico{opacity:.78}
+#stage[data-small-dock]:not(.arranging) #rows .dev.frost-group .dtx{display:none}
+#stage[data-small-dock]:not(.arranging) #rows .dev .input-link{margin-left:8px;width:23px;height:23px}
+#stage[data-small-dock]:not(.arranging) #rows .dev .nm{font-size:23px}
+#stage[data-small-dock]:not(.arranging) #rows .dev .st{display:none}
+#stage[data-small-dock]:not(.arranging) #rows .dev:not(.focus) .path{visibility:hidden}
+#stage[data-small-dock="grouped"]:not(.arranging) #rows .row[data-key="dev"] .tile.dev{
+ padding-top:48px;min-height:124px;transform:none;opacity:1;margin-right:44px
+}
+#stage[data-small-dock="grouped"]:not(.arranging) #rows .row[data-key="dev"] .tile.dev[data-category]:not(:first-child){margin-left:76px}
+#stage[data-small-dock="grouped"] #rows .dev .dhead{justify-content:flex-start;transform-origin:left center}
+#stage[data-small-dock="grouped"] #rows .dev .dico{margin-right:10px}
+#stage[data-small-dock="grouped"] #rows .dev.frost-group .dico .port-mark{width:36px;height:36px;margin-right:10px}
+#stage[data-small-dock="grouped"] #rows .dev.frost-group:not(.focus) .dico{opacity:1}
+#stage[data-small-dock="grouped"] #rows .port-arrow{font:400 29px/1 Arial,sans-serif;margin-left:12px;opacity:.75}
+#stage[data-small-dock="grouped"] #rows .dev[data-category]:before{
+ content:attr(data-category);position:absolute;left:1px;top:15px;font:500 17px/22px Outfit,sans-serif;text-transform:uppercase;letter-spacing:2.2px;opacity:.63;pointer-events:none
+}
+#stage[data-small-dock="grouped"] #rows .dev[data-category]:not(:first-child):after{
+ content:'';position:absolute;left:-60px;top:19px;width:1px;height:62px;background:currentColor;opacity:.22;pointer-events:none
+}
+#stage[data-small-dock="grouped"]:not(.arranging) #rows .dev.focus .dico{transform:scale(1.12)}
+@media (prefers-reduced-motion:no-preference){
+ #stage[data-small-dock="grouped"]:not(.arranging):not([data-instant]) #rows .dev .dico{transition:transform .2s ease-out}
+}
+
+.dev .input-name{display:flex;align-items:center;min-width:0}
+#stage #rows .dev .input-link{width:28px;height:28px;flex:none;margin-left:14px;color:rgba(242,248,255,.84)}
+#stage #rows .dev.unused .input-link{opacity:.64}
+#stage[data-hide-headings]:not(.arranging) #rows .row[data-key="app"] h2,
+#stage[data-hide-headings]:not(.arranging) #rows .row[data-key="dev"] h2{
+  height:16px;margin:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none
+}
+#stage[data-dashboard="minimal"] #weather,
+#stage[data-dashboard="minimal"] #wxCredit,
+
+#stage[data-dashboard="minimal"] #news,
+#stage[data-dashboard]:not([data-dashboard="informative"]) #board,
+#stage[data-dashboard]:not([data-remote-battery]) #when #rbat{display:none}
+#stage[data-dashboard] #weather,#stage[data-dashboard] #info,#stage[data-dashboard] #board{
+  flex:0 1 auto;min-width:0;max-width:336px;margin-left:44px;overflow:hidden;
+  color:rgba(241,246,255,.88);padding-bottom:0
+}
+#stage[data-dashboard] #weather{min-width:150px}
+#stage[data-dashboard] #wxIcon,#stage[data-dashboard] #wxIcon svg{width:61px;height:61px}
+#stage[data-dashboard] #wxIcon{margin-right:14px}
+#stage[data-dashboard] #wxTemp{font-size:65px;font-weight:400;letter-spacing:-2px;line-height:1.1;padding-right:3px}
+#stage[data-dashboard] #wxLine{display:none}
+#stage[data-dashboard] #wxMain{justify-content:flex-end;min-height:81px}
+#stage[data-dashboard] #info:not(.none)+#weather:not(.none),
+#stage[data-dashboard="informative"] #weather:not(.none)+#board:not(.none),
+#stage[data-dashboard="informative"] #info:not(.none)+#weather.none+#board:not(.none){
+  padding-left:34px;margin-left:34px;border-left:1px solid rgba(240,244,255,.21)
+}
+#stage[data-dashboard] #board{box-sizing:content-box}
+#stage[data-dashboard] #info .info-line,#stage[data-dashboard] #board .info-line{
+  font-size:26px;line-height:1.55;overflow:hidden
+}
+#stage[data-dashboard] #info .info-value,#stage[data-dashboard] #board .info-value{
+  margin-left:auto;min-width:0;max-width:210px;text-overflow:ellipsis;overflow:hidden;font-weight:600;color:inherit
+}
+#stage[data-dashboard] .info-label{margin-right:24px;color:inherit;opacity:.83;min-width:0}
+#stage[data-dashboard] #boardTitle{color:inherit;opacity:.72;font-weight:500}
+#stage[data-dashboard] #when #date{display:flex;align-items:baseline}
+#stage[data-dashboard] #rbat:not(.none){display:block;flex-shrink:0;font-size:23px;line-height:1.25;font-weight:400;color:inherit;margin:0 0 0 20px}
+#stage[data-dashboard] #rbat:not(.none):before{content:none}
+#stage[data-dashboard] #rbat:not(.none) svg{width:28px;height:28px;margin:0 7px 0 0;vertical-align:-.21em}
+#stage[data-dashboard="informative"] #weather[data-sun]:not(.none):before{
+  content:attr(data-sun);display:block;text-transform:uppercase;font-size:20px;font-weight:500;letter-spacing:.08em;margin-bottom:5px
+}
+#stage[data-dashboard="informative"] #weather[data-sun]:not(.none)+#board:not(.none){
+  padding-left:0;border:0;margin-left:26px;opacity:1
+}
+#stage[data-dashboard="informative"] #weather[data-sun]:not(.none)+#board #boardTitle{display:none}
+#stage[data-dashboard] #when{max-width:46%}
+#stage[data-dashboard] #dateText{max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
+#stage[data-dashboard] #when #date{white-space:nowrap}
+
+
+
+/* Static reflections follow the existing tile transform. */
+#stage[data-dashboard] #rows .app .frost::after{
+  content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.045) 34%,transparent 52%,rgba(4,8,18,.11) 83%,rgba(239,246,255,.06));
+  box-shadow:inset 1px 2px 0 rgba(255,255,255,.20),inset -1px -2px 0 rgba(0,4,14,.23),0 4px 0 rgba(2,6,16,.17)
+}
+#stage[data-dashboard] #rows .row[data-key="dev"] .tile.dev.focus:not(.held){
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.26),inset 0 -2px 0 rgba(0,4,14,.22),0 4px 0 rgba(2,6,16,.15)
+}
+#stage[data-dashboard] #board{opacity:.9}
+#stage[data-dashboard] #wxIcon{opacity:.92}
+
+#frost-rain{position:absolute;top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;display:none}
+#frost-rain.wet{display:block}
+#frost-rain canvas{position:absolute;top:-360px;left:0;width:1980px;height:1440px;animation:frost-fall .96s linear infinite}
+#frost-rain.heavy canvas{animation-duration:.72s}
+@keyframes frost-fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-60px,360px,0)}}
+html.resting #frost-rain,html.rain-hidden #frost-rain{display:none}
+@media(prefers-reduced-motion:reduce){#frost-rain canvas{animation:none;opacity:.55}}
+
+#np{position:absolute;bottom:47px;left:50%;margin-left:-186px;width:372px;line-height:1.15;color:rgba(234,240,248,.88);font-family:Outfit,sans-serif;font-weight:400;z-index:2}
+#np[hidden],#np-time[hidden]{display:none}
+.np-row,.np-keys,#np-time{display:flex;align-items:center}
+.np-row{flex-direction:column;text-align:center}
+.np-keys{order:-1;justify-content:center;margin-bottom:4px}
+.np-copy{width:100%;min-width:0}
+.np-copy div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#np-room{font-size:15px;letter-spacing:1.6px;text-transform:uppercase;opacity:.74}
+#np-title{font-size:24px;font-weight:500;margin:3px 0}
+#np-album{font-size:18px;opacity:.8}
+#np[data-weight="light"],#np[data-weight="light"] #np-title{font-weight:300}
+#np[data-weight="regular"] #np-title{font-weight:400}
+#np[data-weight="medium"]{font-weight:500}
+#np[data-weight="medium"] #np-title{font-weight:600}
+.np-keys button{background:none;color:inherit;border:0;outline:0;padding:0;margin:0;width:56px;height:43px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.np-keys svg{width:25px;height:25px;fill:currentColor;opacity:.85}
+.np-keys button:nth-child(2) svg{width:30px;height:30px}
+.np-keys button:focus svg,.np-keys button:hover svg{transform:scale(1.24);opacity:1}
+#np-time{width:288px;flex:none;margin-top:13px}
+.np-line{position:relative;flex:1;height:2px;border-radius:4px;overflow:hidden}
+.np-line:before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:currentColor;opacity:.23}
+#np-fill{height:100%;background:currentColor;transform-origin:left;border-radius:4px}
+#np:not([data-layout]){bottom:83px;width:630px;left:112px;margin:0}
+#np:not([data-layout]) .np-row{flex-direction:row;text-align:left}
+#np:not([data-layout]) .np-copy{width:auto;flex:1;min-width:0;margin-right:26px}
+#np:not([data-layout]) .np-keys{order:1;margin:0}
+#np:not([data-layout]) #np-time{position:absolute;bottom:-15px;left:0;width:100%}
+#np:not([data-layout]) #np-room{font-size:17px;letter-spacing:.5px;text-transform:none;opacity:.76}
+#np:not([data-layout]) #np-title{font-size:27px;margin:3px 0 0}
+#np:not([data-layout]) #np-album{font-size:20px}
+#np:not([data-layout]){left:50%;width:750px;margin-left:-375px}
+#np:not([data-layout]) .np-keys{order:-1;margin-right:25px}
+#np:not([data-layout]) .np-copy{display:flex;align-items:baseline;margin:0}
+#np:not([data-layout]) #np-room{display:none}
+#np:not([data-layout]) #np-title{margin:0}
+#np:not([data-layout]) #np-album{flex:1;font-size:22px}
+#np:not([data-layout]) #np-album:not(:empty):before{content:'  ·  ';white-space:pre}
+#np:not([data-layout]) #np-time{bottom:-9px}
+
+#np .chosen svg,#np button:focus svg,#np button:hover svg{opacity:1;transform:scale(1.16)}
+#np .np-keys button:not(.chosen):not(:hover):not(:focus) svg{opacity:.74}
+#stage[data-landscape][data-soft-night] #now,#stage[data-landscape][data-soft-night] #rows,#stage[data-landscape][data-soft-night] #np{opacity:.85}
+#np button:disabled{opacity:.35}
+</style><style>
+ #np:not([data-layout]) .np-copy{overflow:hidden;align-items:center;height:36px;line-height:1.3}
+ #np:not([data-layout]){width:560px;margin-left:-280px}
+ #np:not([data-layout]) .np-keys{flex:none;margin-right:20px}
+ /* Auto margins split spare space and collapse to zero for scrolling tracks. */
+ #np .np-caption{display:flex;align-items:baseline;flex:none;margin:0 auto;white-space:nowrap}
+ #np:not([data-layout]) .np-caption #np-title,#np:not([data-layout]) .np-caption #np-album{flex:none;max-width:none;overflow:visible;font:400 21.6px/1.3 Outfit,sans-serif;opacity:.86}
+ #np:not([data-layout]) .np-caption #np-album{font-size:20.7px;font-weight:300;opacity:.68}
+ #np .np-truncated .np-caption{max-width:100%}
+ #np:not([data-layout]) .np-truncated .np-caption #np-title,#np:not([data-layout]) .np-truncated .np-caption #np-album{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+ </style></head>
 <body>
 <div id="stage" class="no-search no-clock">
   <div id="wall"><canvas id="anim" width="0" height="0"></canvas><div class="layer"></div><div class="layer"></div><video id="wallVideo" muted playsinline></video><div id="wallShade"></div></div>
-  <div id="scrim"></div>
+  <div id="frost-rain" aria-hidden="true"></div><div id="scrim"></div>
   <div id="snow"></div>
   <div id="wall-caption"></div>
 
@@ -913,6 +1144,7 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
       <div id="pvName"><div id="pvNameTitle"></div><div id="pvNameVia"></div></div>
       <div id="pvInfo"><div id="pvTop"><div id="pvMode"></div><div id="pvLight"></div></div><div id="pvSig"></div></div>
       <div id="pvNote" data-t="home.preview.noPicture">No picture</div></div>
+    <div id="info" class="none"></div>
     <div id="weather" class="none">
       <div id="wxMain">
         <div id="wxIcon"></div>
@@ -920,12 +1152,270 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
       </div>
       <div id="wxLine"><span id="wxCity"></span><span id="wxCond"></span></div>
     </div>
-    <div id="info" class="none"></div>
+
     <div id="board" class="none"><div id="boardTitle"></div><div id="boardLines"></div></div>
   </section>
 
   <main id="rows"><div id="rowStack"></div></main>
-  <div id="wxCredit"></div>
+  <section id="np" hidden aria-label="Now playing">
+  <div class="np-row">
+    <div class="np-copy">
+      <div id="np-room"></div>
+      <div id="np-title" aria-live="polite"></div>
+      <div id="np-album"></div>
+    </div>
+    <div id="np-time"><div class="np-line"><div id="np-fill"></div></div></div>
+    <div class="np-keys">
+      <button aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4 7 12l13 8z"/></svg></button>
+      <button aria-label="Pause"><svg viewBox="0 0 24 24"><path id="np-symbol" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+      <button aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l13 8-13 8z"/></svg></button>
+    </div>
+  </div>
+</section>
+<script src="/assets/qr.js"></script><style>
+#quickGear,#quickPanel{position:absolute;right:98px;bottom:60px;z-index:55;color:#c5d2e8;font:400 26px Outfit,sans-serif}
+#quickGear,#quickPanel button{border:0;cursor:pointer;color:inherit;background:none;font:inherit;outline:0}
+#quickGear{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;color:#aabbd6}
+#quickGear svg{transform-origin:center;opacity:.8}
+#quickGear:hover,#quickGear:focus,#quickGear[aria-expanded=true]{color:#eef4ff}
+#quickGear:hover svg,#quickGear:focus svg,#quickGear[aria-expanded=true] svg{transform:scale(1.16);opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ #quickGear svg{transition:transform .16s ease-out,opacity .16s ease-out}
+}
+#quickPanel{background:#101925;background:linear-gradient(145deg,#182231,#0b111c);border:1px solid rgba(194,216,255,.18);padding:26px;border-radius:32px;width:478px;box-shadow:0 16px 64px rgba(0,0,0,.36);bottom:136px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ @media not all and (prefers-reduced-transparency:reduce){
+  #quickPanel:not(.solid-panel):not([hidden]){
+    -webkit-backdrop-filter:blur(22px) saturate(1.22);
+    backdrop-filter:blur(22px) saturate(1.22);
+    background:linear-gradient(145deg,rgba(24,34,49,.66),rgba(11,17,28,.82));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 16px 50px rgba(0,0,0,.25);
+  }
+ }
+}
+#quickGear[hidden],#quickPanel[hidden]{display:none}
+html[lang=fr] #quickPanel{width:540px}
+html[lang=fr] #stage[data-dashboard] #weather[data-sun]{min-width:196px}
+#quickPanel header{display:flex;justify-content:space-between;align-items:center;padding:0 6px 18px 14px;font-size:32px;font-weight:500}
+#quickPanel button{display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:74px;width:100%;border-radius:16px}
+#quickPanel #quickClose{height:46px;width:46px;justify-content:center}
+#quickPanel button:hover,#quickPanel button:focus-visible{background:rgba(172,204,255,.11);color:#edf5ff}
+#quickPanel button span{font-size:24px;color:#aabbd6}
+#quickPanel i{display:block;width:56px;height:30px;border-radius:18px;background:#525f70;padding:4px}
+#quickPanel i:before{content:"";display:block;background:#d6e0f0;width:22px;height:22px;border-radius:50%}
+#quickPanel [aria-checked=true] i{background:#aabbd6}
+#quickPanel [aria-checked=true] i:before{margin-left:auto;background:#1b293b}
+#quickPanel button[hidden]{display:none}
+#quickPanel button:disabled{opacity:.5;cursor:default}
+#quickPanel button{height:68px}
+#quickPanel #quickMode{font-size:23px;height:54px;padding-left:34px;color:#afc1db}
+#quickPortal:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:16px 16px 6px;border-top:1px solid rgba(194,216,255,.18);color:inherit;text-decoration:none;font-size:24px}
+#quickPortal small{display:block;font-size:19px;color:#aabbd6;margin-top:4px}
+#quickPortal:hover,#quickPortal:focus-visible{background:rgba(172,204,255,.11);color:#edf5ff;border-radius:12px;outline:none}
+#quickPanel.scanning> :not(#quickScan){display:none!important}
+#quickScan{text-align:center;padding:12px;outline:none}
+#quickScan h2{font:500 32px Outfit,sans-serif;margin:0 0 14px}
+#quickScan p{font-size:23px;line-height:1.35;margin:12px 0}
+#quickCode{display:block;width:328px;height:328px;margin:24px auto;background:white;border-radius:14px}
+#quickCode[hidden],#quickScan[hidden]{display:none}
+#quickUrl{font-size:21px;overflow-wrap:anywhere;white-space:pre-line;line-height:1.5;opacity:.86}
+#quickScan .back{display:block;margin-top:22px;padding:12px;border-top:1px solid rgba(255,255,255,.18);cursor:pointer}
+</style>
+<button id="quickGear" aria-label="Home settings" aria-expanded="false"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><circle cx="12" cy="12" r="3.25"/><path d="M10 2h4l.6 2.6 2.2 1.3 2.6-.8 2 3.5-2 1.9v3l2 1.9-2 3.5-2.6-.8-2.2 1.3L14 22h-4l-.6-2.6-2.2-1.3-2.6.8-2-3.5 2-1.9v-3l-2-1.9 2-3.5 2.6.8 2.2-1.3Z"/></svg></button>
+<aside id="quickPanel" role="dialog" aria-label="Home settings" hidden>
+<header>Home settings<button id="quickClose" aria-label="Close">×</button></header>
+<button id="quickLayout">Layout<span>‹　Balanced　›</span></button>
+<button id="quickPorts">Inputs<span>‹　Grouped　›</span></button>
+<button id="quickAir" role="switch" aria-checked="false">AirPlay shortcut<i></i></button>
+<button id="quickBattery" role="switch" aria-checked="false">Remote battery<i></i></button>
+<button id="quickEffects" role="switch" aria-checked="true">Weather effects<i></i></button>
+<button id="quickMode">Effect<span>‹　Automatic　›</span></button>
+<button id="quickMusic" role="switch" aria-checked="true">Music player<i></i></button>
+<a id="quickPortal" role="button" tabindex="0" href="#quickScan"><span>Advanced settings<small>Scan with your phone</small></span><span aria-hidden="true">›</span></a>
+<section id="quickScan" hidden tabindex="-1" aria-labelledby="quickScanTitle">
+<h2 id="quickScanTitle">Advanced settings</h2>
+<p id="quickScanHint" aria-live="polite"></p>
+<svg id="quickCode" hidden aria-hidden="true" shape-rendering="crispEdges"></svg>
+<div id="quickUrl"></div>
+<span class="back" role="button">‹ Back</span>
+</section>
+</aside>
+<script>
+(function(){
+// Reuse the launcher's sampled palette when the wallpaper or preferences change.
+// The static rules above remain the fallback for neutral mode and missing artwork.
+window.tintQuickSettings=function(c,manual){
+ var style=document.getElementById('quickTint');
+ if(!style){style=document.createElement('style');style.id='quickTint';document.head.appendChild(style)}
+ var scope='#stage[data-landscape]'+(manual?'':':not([data-neutral])')+' ';
+ function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+ function rgb(a){return 'rgb('+a.join(',')+')'}
+ function rule(selector,body){return selector.split(',').map(s=>scope+s).join(',')+'{'+body+'}'}
+ var ink=c.ink.split(',').map(Number),accent=c.selected.split(',').map(Number),deep=c.deep.split(',').map(Number);
+ var night=document.getElementById('stage').hasAttribute('data-soft-night');
+ if(!document.getElementById('stage').hasAttribute('data-dual'))accent=ink;
+ var top=mix(mix([4,6,10],deep,.54),accent,night ? .085 : .12),bottom=mix([4,6,10],deep,.42);
+ var text=mix(ink,[250,250,252],night ? .43 : .14),hint=mix(text,top,.20);
+ // Lift very dark custom switch colours enough to keep the dark thumb visible.
+ var active=mix(accent,text,.10);
+ while(.213*active[0]+.715*active[1]+.072*active[2]<145)active=mix(active,[255,255,255],.18);
+ var focus=rgb(mix(top,active,.18));
+ var frost='linear-gradient(145deg,rgba('+top+','+(night ? .57 : .66)+'),rgba('+bottom+','+(night ? .74 : .81)+'))';
+ style.textContent=
+   rule('#quickPanel','color:'+rgb(text)+';background:linear-gradient(145deg,'+rgb(top)+','+rgb(bottom)+');border-color:'+rgb(mix(top,active,.23)))+
+   '@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){@media not all and (prefers-reduced-transparency:reduce){'+
+   rule('#quickPanel:not(.solid-panel):not([hidden])','background:'+frost+';border-color:rgba('+text+',.22)')+'}}'+
+   rule('#quickGear','color:'+rgb(ink))+
+   rule('#quickPanel button span,#quickPanel #quickMode,#quickPortal small','color:'+rgb(hint))+
+   rule('#quickGear:hover,#quickGear:focus,#quickGear[aria-expanded=true]','color:'+rgb(accent))+
+   rule('#quickPanel button:hover,#quickPanel button:focus,#quickPortal:hover,#quickPortal:focus','color:'+rgb(text)+';background:'+focus)+
+   rule('#quickPanel button:hover span,#quickPanel button:focus span,#quickPortal>span:last-child','color:'+rgb(active))+
+   rule('#quickPortal','border-color:'+rgb(mix(top,active,.22)))+
+   rule('#quickPanel i','background:'+rgb(mix(bottom,text,.32)))+
+   rule('#quickPanel i:before','background:'+rgb(text))+
+   rule('#quickPanel [aria-checked=true] i','background:'+rgb(active))+
+   rule('#quickPanel [aria-checked=true] i:before','background:'+rgb(bottom));
+};
+var panel=document.getElementById('quickPanel'),gear=document.getElementById('quickGear'),buttons=Array.from(panel.querySelectorAll('button')),ports=document.getElementById('quickPorts'),keys=buttons.filter(b=>b!==ports),modes=['minimal','balanced','informative'];
+var portal=document.getElementById('quickPortal');
+buttons.push(portal);
+ var defaults={"dashboard":"balanced","adaptiveAccent":true,"iconSize":"standard","clockStyle":"glass","animateFocus":true,"accentStyle":"dual","weatherEffects":true,"weatherMode":"auto","showAirPlay":false,"showRemoteBattery":false,"inputDock":"grouped","speakerPlayer":false,"homeInfoEnabled":true,"homeInfoLimit":"auto","homeInfoOrder":""},quickPrefs=window.quickPrefs={},saved={},pending={};
+ gear.hidden=true;
+ window.syncFrostPanel=function(prefs){
+   saved=Object.assign({},defaults,prefs);
+   Object.assign(quickPrefs,saved,pending);
+   gear.hidden=false;
+   ['showAirPlay','showRemoteBattery','weatherEffects',null,'speakerPlayer'].forEach(function(name,i){
+     if(name)keys[i+2].setAttribute('aria-checked',String(!!quickPrefs[name]));
+   });
+   updatePanel();
+ };
+var scan=document.getElementById('quickScan'),code=document.getElementById('quickCode'),
+    hint=document.getElementById('quickScanHint'),address=document.getElementById('quickUrl'),request=null;
+function leaveScan(){
+ if(request){var pendingScan=request;request=null;pendingScan.abort()}
+ scan.hidden=true;panel.classList.remove('scanning');code.innerHTML='';address.textContent='';
+ portal.focus();
+}
+scan.querySelector('.back').onclick=leaveScan;
+portal.onclick=function(e){
+ e.preventDefault();
+ var fr=document.documentElement.lang==='fr';
+ document.getElementById('quickScanTitle').textContent=fr?'Réglages avancés':'Advanced settings';
+ scan.querySelector('.back').textContent=fr?'‹ Retour':'‹ Back';
+ hint.textContent=fr?'Recherche du tableau de bord…':'Finding the dashboard…';
+ panel.classList.add('scanning');scan.hidden=false;scan.focus();code.setAttribute('hidden','');
+ var x=request=new XMLHttpRequest();
+ x.open('GET','/api/caps',true);x.timeout=4000;
+ x.onloadend=function(){
+   if(request!==x)return;
+   request=null;
+   try{
+     if(x.status!==200)throw Error();
+     var u=new URL(JSON.parse(x.responseText).origin);
+     if(!/^https?:$/.test(u.protocol)||/^(localhost|127\.|0\.0\.0\.0|\[::1\])/i.test(u.hostname)||u.username||u.password)throw Error();
+     var url=u.origin+'/home/launcher/settings.html';
+     address.textContent=u.origin;
+     var ok=typeof window.qrDraw==='function'&&(qrDraw(code,url)||qrDraw(code,u.origin+'/?tab=home'));
+     if(ok){code.setAttribute('viewBox','-4 -4 41 41');code.removeAttribute('hidden')}
+     hint.textContent=(ok?(fr?'Scannez avec votre téléphone sur le même réseau.':'Scan with your phone on the same network.'):(fr?'Ouvrez cette adresse sur votre téléphone.':'Open this address on your phone.'));
+   }catch(err){hint.textContent=fr?'Adresse indisponible. Vérifiez le réseau du téléviseur et réessayez.':'Dashboard unavailable. Check the TV network and try again.'}
+   if(address.textContent)address.textContent+=fr?'\nAccueil → Réglages du lanceur':'\nHome → Launcher settings';
+ };
+ x.send();
+};
+function labelPanel(){
+ const fr=document.documentElement.lang==='fr';
+ const prefs=window.quickPrefs||{};
+ const heading=fr?'Réglages de l’accueil':'Home settings';
+ panel.querySelector('header').firstChild.nodeValue=heading;
+ gear.setAttribute('aria-label',heading);panel.setAttribute('aria-label',heading);
+ keys[0].setAttribute('aria-label',fr?'Fermer':'Close');
+ const labels=fr?['Disposition','Entrées','Raccourci AirPlay','Pile de la télécommande','Effets météo','Effet','Lecteur audio']:
+   ['Layout','Inputs','AirPlay shortcut','Remote battery','Weather effects','Effect','Music player'];
+ buttons.slice(1,8).forEach((button,i)=>button.firstChild.nodeValue=labels[i]);
+ function choice(button,list,value,en,localized){
+   button.querySelector('span').textContent='‹　'+(fr?localized:en)[list.indexOf(value)]+'　›';
+ }
+ choice(keys[1],modes,prefs.dashboard||'balanced',['Compact','Balanced','Detailed'],['Compacte','Équilibrée','Détaillée']);
+ choice(ports,['grouped','expandable','compact'],prefs.inputDock||'grouped',['Grouped','Expandable','Compact'],['Groupées','Dépliables','Compactes']);
+ choice(keys[5],['auto','rain','snow'],prefs.weatherMode||'auto',['Automatic','Rain','Snow'],['Automatique','Pluie','Neige']);
+ portal.firstElementChild.firstChild.nodeValue=fr?'Réglages avancés':'Advanced settings';
+ portal.querySelector('small').textContent=fr?'Scanner avec le téléphone':'Scan with your phone';
+}
+function changePorts(dir){
+ var opts=['grouped','expandable','compact'],i=(opts.indexOf(quickPrefs.inputDock)+dir+3)%3;
+ quickPrefs.inputDock=opts[i];
+ apply();
+}
+ports.onclick=function(){changePorts(1)};
+function syncGearFocus(){if(window.frostGearFocus)window.frostGearFocus(!panel.hidden||document.activeElement===gear)}
+gear.addEventListener('focus',syncGearFocus);
+gear.addEventListener('blur',function(){if(panel.hidden&&window.frostGearFocus)window.frostGearFocus(false)});
+function show(open){if(!scan.hidden)leaveScan();panel.hidden=!open;gear.setAttribute('aria-expanded',String(open));(open?keys[1]:gear).focus();syncGearFocus()}
+function updatePanel(){
+ keys[5].hidden=quickPrefs.weatherEffects===false;
+ labelPanel();
+ }
+function apply(){
+ updatePanel();
+ Object.keys(defaults).forEach(function(k){
+   if(quickPrefs[k]===saved[k]||k in pending)return;
+   function send(){
+     const value=pending[k]=quickPrefs[k];
+     window.Glasshouse.storage.set(k,value,function(err){
+       delete pending[k];
+       if(err){window.syncFrostPanel(saved);window.frostSaveError();return}
+       saved[k]=value;
+       if(value!==quickPrefs[k])return send();
+       window.readFrostSettings();
+     });
+   }
+   send();
+ });
+}
+function cycle(dir){var i=(modes.indexOf(quickPrefs.dashboard)+dir+3)%3;quickPrefs.dashboard=modes[i];apply()}
+gear.onclick=function(){show(panel.hidden)};
+keys[0].onclick=function(){show(false)};
+keys[1].onclick=function(){cycle(1)};
+['showAirPlay','showRemoteBattery','weatherEffects',null,'speakerPlayer'].forEach(function(name,i){if(name)keys[i+2].onclick=function(){quickPrefs[name]=this.getAttribute('aria-checked')!=='true';this.setAttribute('aria-checked',String(quickPrefs[name]));apply()}});
+function weather(dir){const opts=['auto','rain','snow'],i=(opts.indexOf(quickPrefs.weatherMode||'auto')+dir+3)%3;quickPrefs.weatherMode=opts[i];apply()}
+keys[5].onclick=function(){weather(1)};
+window.addEventListener('click',function(e){if(panel.contains(e.target)||gear.contains(e.target))return;if(!panel.hidden){e.stopPropagation();show(false);gear.blur()}},true);
+[panel,gear].forEach(el=>el.addEventListener('click',e=>e.stopPropagation()));
+window.addEventListener('keydown',function(e){
+ if(!scan.hidden){
+   e.preventDefault();e.stopImmediatePropagation();
+   if(!e.repeat&&(e.key==='Escape'||e.key==='Enter'||e.keyCode===461||e.keyCode===13||e.keyCode===37))leaveScan();
+   return;
+ }
+
+ if(panel.hidden&&document.activeElement!==gear)return;
+ e.stopPropagation();
+ if(e.key==='Escape'||e.keyCode===461){show(false);gear.blur();return}
+ if(panel.hidden){
+   var left=e.key==='ArrowLeft'||e.keyCode===37,up=e.key==='ArrowUp'||e.keyCode===38;
+   if(left||up||e.key==='ArrowRight'||e.key==='ArrowDown'||e.keyCode===39||e.keyCode===40){
+     e.preventDefault();
+     if(left||up){gear.blur();if(window.returnToPlayer)window.returnToPlayer(left)}
+   }
+   return
+ }
+ if(e.key==='Enter'||e.key===' ')return;
+ e.preventDefault();var i=buttons.indexOf(document.activeElement);
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   const dir=e.key==='ArrowRight'?1:-1;
+   if(buttons[i]===ports)changePorts(dir);
+   else if(buttons[i]===keys[1])cycle(dir);
+   else if(buttons[i]===keys[5])weather(dir);
+   else if(i>1&&buttons[i]!==portal)buttons[i].click()
+ }
+ else {const step=e.key==='ArrowUp'||e.shiftKey?-1:1;do{i=(i+step+buttons.length)%buttons.length}while(buttons[i].hidden||buttons[i].disabled);buttons[i].focus()}
+},true);
+window.addEventListener('keyup',function(e){if(!panel.hidden||document.activeElement===gear)e.stopPropagation()},true);
+})();
+</script>
+<div id="wxCredit"></div>
   <div id="news" class="none"><div id="newsRun"></div></div>
   <div id="rail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="word" data-t="home.search.rail">Search</span></div>
   <section id="finder">
@@ -1241,13 +1731,31 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
           if (enabled) stage.setAttribute(name, '');
           else stage.removeAttribute(name);
         }
+        document.documentElement.lang=I18N.lang();
+        window.syncFrostPanel(prefs);
         flag('data-neutral', prefs.adaptiveAccent === false);
         flag('data-solid-clock', prefs.clockStyle === 'solid');
         flag('data-instant', prefs.animateFocus === false);
+
+        var mode = prefs.dashboard;
+        infoPrefs=prefs;
+        renderInfo(rawInfo);
+        speakerOn = prefs.speakerPlayer === true;
+        if (!speakerOn) speakerClear();
+        else if (data && layout && !saverUp) speakerRefresh();
+        flag('data-dual', prefs.accentStyle !== 'mono');
+        setAccents(prefs);
+        setWeatherEffects(prefs.weatherEffects !== false, prefs.weatherMode);
+        flag('data-hide-headings', true);
+        flag('data-remote-battery',prefs.showRemoteBattery === true);
+        setDockMode(prefs.inputDock,prefs.showAirPlay);
+        stage.setAttribute('data-dashboard', mode === 'minimal' || mode === 'informative' ? mode : 'balanced');
         var size = prefs.iconSize;
         stage.setAttribute('data-icons', size === 'small' || size === 'large' ? size : 'standard');
       });
     }
+    window.readFrostSettings=read;
+    window.frostSaveError=function(){toast(I18N.lang()==='fr'?'Échec de l’enregistrement':'Settings not saved')};
     store.onChange(read);
     read();
   }
@@ -1302,57 +1810,107 @@ html[lang="vi"] #srcTitle,html[lang="vi"] #plMode,html[lang="vi"] #pvMode,html[l
   // no word. hmParts keeps the two apart, since the clock sets the word in
   // type of its own.
   function meridiem(d) { return d.getHours() < 12 ? t('common.am', 'AM') : t('common.pm', 'PM'); }
-  function glassClock(d) {
-  var hour=d.getHours();
-  if(hour12) hour=hour%12||12;
-  var value=String(hour)+':'+pad(d.getMinutes()),el=$('hm');
-  if(el.getAttribute('data-time')===value)return;
-  var halves=value.split(':');
-  var parts='<g id="clockShape" fill-rule="nonzero" font-family="Outfit, sans-serif" font-weight="400" font-size="300" letter-spacing="0">'+
-    '<text>'+halves[0]+'</text><text>'+halves[1]+'</text>'+
-    '<circle r="17"/><circle r="17"/></g>';
-  el.setAttribute('data-time',value);
-  el.setAttribute('aria-label',value);
-  el.setAttribute('role','img');
-  el.innerHTML='<svg aria-hidden="true" width="580" height="224" viewBox="0 0 580 224"><defs>'+
+    // Original round-ended numerals in a 224-unit em. Paint the glass once
+  // through a single mask so crossing strokes have no visible seams.
+  var roundedDigits = [
+    'M70 13C30 13 13 43 13 91V133C13 181 30 211 70 211S127 181 127 133V91C127 43 110 13 70 13Z',
+    'M12 57L77 13V211',
+    'M14 63C17 33 39 13 71 13C105 13 125 34 125 64C125 89 111 105 87 128L13 201V211H129',
+    'M16 50C25 25 44 13 72 13C104 13 123 33 123 60C123 88 101 105 72 105H56M72 105C109 105 129 126 129 157C129 189 103 211 69 211C40 211 20 197 12 173',
+    'M111 211V13H104L11 149V154H139',
+    'M123 13H28L20 103C33 90 48 84 70 84C106 84 129 109 129 146C129 184 105 211 68 211C42 211 21 198 12 176',
+    'M119 43C109 23 94 13 72 13C30 13 12 57 12 120V140C12 184 35 211 72 211C106 211 130 185 130 149C130 113 107 88 73 88C40 88 13 112 13 146',
+    'M11 13H126V18L42 211',
+    'M70 105C37 105 19 86 19 60C19 33 40 13 70 13S121 33 121 60C121 86 103 105 70 105C34 105 11 126 11 158C11 189 35 211 70 211S129 189 129 158C129 126 106 105 70 105Z',
+    'M23 181C33 201 48 211 70 211C112 211 130 167 130 104V84C130 40 107 13 70 13C36 13 12 39 12 75C12 111 35 136 69 136C102 136 129 112 129 78'
+  ];
+  function softClock(d) {
+    var h=d.getHours(),value=String(hour12?h%12||12:h)+':'+pad(d.getMinutes()),el=$('hm');
+    if(el.getAttribute('data-time')===value)return;
+    // Optical ink bounds including the 10-unit stroke radius.
+    var left=[3,2,3,2,1,2,2,1,1,2],right=[137,87,139,139,149,139,140,137,139,140];
+    var digits=(' '+value.replace(':','')).slice(-4),positions=[],advance=0,colon;
+    for(var k=0;k<4;k++){
+      if(k===2){colon=advance+15;advance+=52}
+      var glyph=digits.charAt(k);
+      if(glyph===' ')continue;
+      positions[k]=advance-left[glyph];
+      advance+=right[glyph]-left[glyph]+22;
+      // The upright stem of 1 needs more air before the colon or next digit.
+      if(glyph==='1' && k<3)advance+=12;
+    }
+    // Share any shortfall between visible glyphs, including the colon.
+    var minimum=.85*(3*(right[8]-left[8])+30+3*22);
+    var extra=Math.max(0,minimum-(advance-22));
+    if(extra){
+      var first=digits.charAt(0)===' '?1:0,step=extra/(4-first);
+      colon+=(2-first)*step;
+      for(var j=first;j<4;j++)positions[j]+=(j-first+(j>=2?1:0))*step;
+      advance+=extra;
+    }
+    var offset=2;
+    $('when').style.setProperty('--clock-shift',String((offset+advance-22)/714-1));
+    var paths='',dots='<circle cx="0" cy="71" r="15"/><circle cx="0" cy="153" r="15"/>';
+    var group=el.querySelector('#softDigits'),ns='http://www.w3.org/2000/svg';
+    var motion=group && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function move(node,x,slide){
+      var from=node.transform.animVal.numberOfItems?node.transform.animVal.getItem(0).matrix.e:x;
+      var prev=node.querySelector('animateTransform');
+      if(prev)prev.remove();
+      node.setAttribute('transform','translate('+x+' 0)');
+      if(!motion||!slide||from===x)return;
+      var a=document.createElementNS(ns,'animateTransform');
+      if(!a.beginElement)return;
+      a.setAttribute('attributeName','transform');a.setAttribute('type','translate');
+      a.setAttribute('from',from+' 0');a.setAttribute('to',x+' 0');
+      a.setAttribute('dur','300ms');a.setAttribute('calcMode','spline');
+      a.setAttribute('keyTimes','0;1');a.setAttribute('keySplines','.25 .1 .25 1');
+      a.setAttribute('begin','indefinite');node.appendChild(a);a.beginElement();
+      setTimeout(function(){a.remove()},340);
+    }
+    if(group)move(el.querySelector('#softDots'),offset+colon,true);
+    function fade(node,out){
+      var a=document.createElementNS(ns,'animate');
+      function finish(){if(out)node.remove();else a.remove()}
+      if(!motion||!a.beginElement){finish();return}
+      a.setAttribute('attributeName','opacity');a.setAttribute('from',out?'1':'0');
+      a.setAttribute('to',out?'0':'1');a.setAttribute('dur','180ms');
+      a.setAttribute('begin','indefinite');a.setAttribute('fill','freeze');
+      node.appendChild(a);a.beginElement();setTimeout(finish,220);
+    }
+    for(var i=0;i<4;i++){
+      var c=digits.charAt(i),x=offset+(positions[i]||0);
+      var transform='translate('+x+' 0)',shape=c===' '?'':roundedDigits[+c];
+      if(!group){
+        paths+='<path transform="'+transform+'" d="'+shape+'"/>';
+        continue;
+      }
+      var path=group.children[i];
+      if(path.getAttribute('d')===shape){move(path,x,true);continue}
+      if(motion && path.getAttribute('d')){
+        var old=path.cloneNode(false);group.appendChild(old);fade(old,true);
+      }
+      var priorFade=path.querySelector('animate');
+      if(priorFade)priorFade.remove();
+      move(path,x,!!shape&&!!path.getAttribute('d'));path.setAttribute('d',shape);
+      if(shape)fade(path,false);
+    }
+    var width=714;
+    el.setAttribute('data-time',value);el.setAttribute('aria-label',value);el.setAttribute('role','img');
+    if(group)return;
+    el.innerHTML='<svg aria-hidden="true" preserveAspectRatio="xMinYMax meet" width="'+width+'" height="224" viewBox="0 0 '+width+' 224"><defs>'+
     '<linearGradient id="ice" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="18" y2="224"><stop stop-color="#eef6ff" stop-opacity=".54"/><stop offset=".55" stop-color="#f5faff" stop-opacity=".37"/><stop offset="1" stop-color="#fff" stop-opacity=".48"/></linearGradient>'+
     '<linearGradient id="glint" x2=".55" y2="1"><stop stop-color="white"/><stop offset=".26" stop-color="white" stop-opacity=".22"/><stop offset=".65" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#f0f6ff" stop-opacity=".47"/></linearGradient>'+
-    parts+
-    // Cover the interior stroke with the solid glyph before applying glass highlights.
-    '<mask id="clockRim" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="224">'+
-    '<use xlink:href="#clockShape" fill="black" stroke="white" stroke-width="1.9" stroke-linejoin="round"/>'+
-    '<use xlink:href="#clockShape" fill="black"/></mask></defs>'+
-    '<use xlink:href="#clockShape" fill="url(#ice)"/>'+
-    '<rect width="100%" height="224" fill="url(#glint)" mask="url(#clockRim)"/></svg>';
-  var svg=el.querySelector('svg'),digits=svg.querySelectorAll('text'),dots=svg.querySelectorAll('circle');
-  function fit(){
-    if(!el.contains(svg))return;
-    var ctx=document.createElement('canvas').getContext('2d');
-    ctx.font='400 300px Outfit, sans-serif';
-    var m=ctx.measureText('0123456789');
-    var sy=220/((m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)||216);
-    var sx=sy*.79,x=3,y=2+(m.actualBoundingBoxAscent||216)*sy;
-    var ink=ctx.measureText(halves.join(''));
-    var center=y+((ink.actualBoundingBoxDescent||0)-(ink.actualBoundingBoxAscent||216))*sy/2;
-    dots[0].setAttribute('cy',center-42);
-    dots[1].setAttribute('cy',center+42);
-    halves.forEach(function(half,i){
-      var metrics=ctx.measureText(half);
-      digits[i].setAttribute('transform','translate('+(x+(metrics.actualBoundingBoxLeft||0)*sx)+' '+y+') scale('+sx+' '+sy+')');
-      x+=((metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight)||metrics.width)*sx;
-      if(i===0){
-        dots[0].setAttribute('cx',x+39);
-        dots[1].setAttribute('cx',x+39);
-        x+=78;
-      }
-    });
-    var width=Math.ceil(x)+3;
-    svg.setAttribute('width',width);
-    svg.setAttribute('viewBox','0 0 '+width+' 224');
+
+    '<g id="softDigits" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</g>'+
+    '<g id="softDots" transform="translate('+(offset+colon)+' 0)">'+dots+'</g>'+
+    '<mask id="softInk" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="224"><use xlink:href="#softDigits" stroke="white" stroke-width="20"/><use xlink:href="#softDots" fill="white"/></mask>'+
+    '<mask id="softEdge" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="224"><use xlink:href="#softDigits" stroke="white" stroke-width="21.6"/><use xlink:href="#softDots" fill="white" stroke="white" stroke-width="1.6"/><use xlink:href="#softDigits" stroke="black" stroke-width="20"/><use xlink:href="#softDots" fill="black"/></mask></defs>'+
+    '<g class="solidDigits" fill="#edf5ff" display="none"><use xlink:href="#softDigits" stroke="#edf5ff" stroke-width="20"/><use xlink:href="#softDots"/></g>'+
+    '<rect width="100%" height="224" fill="url(#ice) #edf5ff" mask="url(#softInk)"/><rect width="100%" height="224" fill="url(#glint) none" mask="url(#softEdge)"/></svg>';
   }
-  fit();
-  if(document.fonts)document.fonts.ready.then(fit);
-}
+
+ function glassClock(d){softClock(d)}
 function glassDate(d){
   var lang = (window.I18N && typeof window.I18N.lang === 'function' && window.I18N.lang()) || 'en';
   try{return new Intl.DateTimeFormat(lang==='en'?'en-US':lang,{weekday:'short',month:'short',day:'numeric'}).format(d).replace(/,/g,'');}
@@ -1457,7 +2015,8 @@ function glassDate(d){
     var value = x ? 'translate3d(' + x + 'px,0,0)' : '';
     if (value === drift.shown) return;
     drift.shown = value;
-    var layers = document.querySelectorAll('#wall .layer');
+    $('now').style.setProperty('--tree-shift',value||'none');
+    var layers = document.querySelectorAll('#wall .layer, .treeCrown');
     for (var i = 0; i < layers.length; i++) layers[i].style.webkitTransform = layers[i].style.transform = value;
   }
   // Still while covered (the screen saver, another app) or hidden, so that it
@@ -1503,6 +2062,189 @@ function glassDate(d){
    * those in the folder too; otherwise the folder's apps are behind the
    * More apps tile at the end.
    */
+  var dockMode = 'grouped', dockExpanded = false;
+  var dockAirPlay = false;
+  var btAudio = [], btDue = 0, btPending = false;
+  function refreshBluetooth(covered) {
+    if (covered || document.hidden) { btDue = 0; return; }
+    if (!data || !layout || state.arranging || rowOff('dev') || btPending || Date.now() < btDue) return;
+    btPending = true;
+    btDue = Date.now()+30000;
+    getJson('/api/audio/bluetooth',function(reply){
+      btPending = false;
+      var list = reply && reply.ok && reply.available && Array.isArray(reply.devices) ? reply.devices : [];
+      var names = list.filter(function(d){return d && d.state === 'connected';})
+        .map(function(d){return String(d.name || 'Bluetooth').slice(0,64);}).sort();
+      if (JSON.stringify(names) === JSON.stringify(btAudio)) return;
+      var current = items('dev')[colOf('dev')];
+      btAudio = names;
+      if (!data || !layout || state.arranging) return;
+      var after = items('dev');
+      state.col.dev = 0;
+      after.forEach(function(d,i){if (current && current.id === d.id) state.col.dev=i;});
+      rowsStale = true;
+      render();
+    });
+  }
+  function bluetoothTile(d,i) {
+    return '<div class="tile dev bt-device" data-c="'+i+'" aria-label="Bluetooth · '+esc(d.name)+'"><div class="dhead">'+
+      '<div class="dico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 7.5 17.5 16.5 12 20V4l5.5 3.5-11 9"/></svg></div>'+
+      '<div class="dtx"><div class="input-name"><div class="nm">'+esc(d.name)+'</div></div><div class="path">Bluetooth</div></div></div></div>';
+  }
+  function setDockMode(mode, showAirPlay) {
+    var next = mode === 'compact' || mode === 'expandable' ? mode : 'grouped';
+    $('stage').setAttribute('data-small-dock', next);
+    if (dockMode === next && dockAirPlay === (showAirPlay === true)) return;
+    dockAirPlay = showAirPlay === true;
+    dockMode = next;
+    clearTimeout(dockDelay);
+    dockExpanded = false;
+    if (data && layout) {
+      state.col.dev = 0;
+      rowsStale = true;
+      render();
+    }
+  }
+  function dockCategory(d) {
+    if (d.kind === 'airplay' || d.kind === 'miracast' || d.kind === 'screenshare') return 2;
+    if (d.unused) return 1;
+    return d.tuner || d.kind === 'dms' || d.kind && ['usb','av','component','hdmi'].indexOf(d.kind) < 0 ? 3 : 0;
+  }
+  function groupedTile(html, list, i) {
+    var group = dockCategory(list[i]);
+    if (i && dockCategory(list[i-1]) === group) return html;
+    var names = I18N.lang() === 'fr' ? ['Connectés','Disponibles','Sans fil','Autres'] : ['Connected','Available','Wireless','Other'];
+    return html.replace('data-c="', 'data-category="' + names[group] + '" data-c="');
+  }
+  function dockGroup(list) {
+    if (!dockAirPlay) list = list.filter(function(d){return d.kind !== 'airplay' && d.id !== 'airplay';});
+    var audio = btAudio.map(function(name,i){return {id:'__frost_audio_'+i,btAudio:true,name:name};});
+    if (dockMode === 'grouped') {
+      var groups = [[],[],[],[]];
+      list.forEach(function(d){ groups[dockCategory(d)].push(d); });
+      groups[0] = groups[0].concat(audio);
+      if (groups[0].length > 1) {
+        var extra = {id:'__frost_connected', frostCount:groups[0].length, name:'Connected'};
+        if (dockExpanded !== extra.id) groups[0] = [extra];
+      } else if (dockExpanded === '__frost_connected') dockExpanded = false;
+
+      if (groups[1].length > 1) {
+        var ports = {id:'__frost_ports', unused:true, frostCount:groups[1].length, name:'HDMI'};
+        if (dockExpanded !== ports.id) groups[1] = [ports];
+      } else if (dockExpanded === '__frost_ports') dockExpanded = false;
+      return [].concat.apply([], groups);
+    }
+    list = list.concat(audio);
+    if (dockMode !== 'expandable') return list;
+    var main = [], spare = [];
+    list.forEach(function (d) {
+      (d.port && (!d.kind || d.kind === 'hdmi') && !d.tuner && d.unused ? spare : main).push(d);
+    });
+    if (spare.length < 2) { dockExpanded = false; return list; }
+    if (dockExpanded) return main.concat(spare,[{id:'__frost_less',unused:true,frostCount:spare.length,name:'Show less'}]);
+    main.push({id:'__frost_spare', frostCount:spare.length, name:'HDMI'});
+    return main;
+  }
+  var dockDelay, dockHover = false;
+  function dockSnapshot() {
+    if ($('stage').hasAttribute('data-instant') || !window.Element || !Element.prototype.animate ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return null;
+    var row = rowElOf('dev');
+    if (!row) return null;
+    var list = items('dev'), nodes = row.querySelectorAll('.tile.dev'), old = Object.create(null);
+    for (var i=0; i<nodes.length && i<list.length; i++) {
+      old[list[i].id] = {node:nodes[i], left:nodes[i].offsetLeft, width:nodes[i].offsetWidth};
+    }
+    return old;
+  }
+  function animateDock(old) {
+    render();
+    var row = rowElOf('dev');
+    if (!old || !row) return;
+    var track = row.querySelector('.track'), nodes = row.querySelectorAll('.tile.dev'), list = items('dev');
+    if (!track) return;
+    var ease = 'cubic-bezier(.2,.75,.25,1)';
+    for (var i=0; i<nodes.length && i<list.length; i++) {
+      var id = list[i].id, before = old[id], dx = before ? before.left-nodes[i].offsetLeft : -24;
+      delete old[id];
+      if (dx || !before) nodes[i].animate([
+        {transform:'translateX('+dx+'px)',opacity:before?1:0},
+        {transform:'translateX(0)',opacity:1}
+      ],{duration:220,easing:ease});
+    }
+    // Only the outgoing labels survive briefly. They are never focus targets.
+    var firstHead = nodes[0] && nodes[0].querySelector('.dhead');
+    if (!firstHead) return;
+    var top = firstHead.offsetTop;
+    Object.keys(old).forEach(function(id){
+      var entry=old[id], ghost=document.createElement('div');
+      ghost.className='dev dock-ghost'+(entry.node.classList.contains('frost-group')?' dock-summary':'');
+      ghost.setAttribute('aria-hidden','true');
+      ghost.style.cssText='position:absolute;pointer-events:none;top:0;left:'+entry.left+'px;width:'+entry.width+'px;padding:0;margin:0;min-height:0';
+      var head=entry.node.querySelector('.dhead');
+      if (!head) return;
+      ghost.appendChild(head.cloneNode(true));
+      ghost.style.top=top+'px';
+      track.appendChild(ghost);
+      var fade=ghost.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(-16px)'}],{duration:110,easing:ease,fill:'forwards'});
+      fade.onfinish=fade.oncancel=function(){ if(ghost.parentNode) ghost.parentNode.removeChild(ghost); };
+    });
+  }
+  function foldOnSectionExit(delayed) {
+    clearTimeout(dockDelay);
+    if (!dockExpanded || state.arranging || !layout || !data) return;
+    var active = rowKey() === 'dev' && state.bar < 0 && !state.rail;
+    var selected = active && items('dev')[colOf('dev')];
+    var section = dockExpanded === '__frost_connected' ? 0 : 1;
+    if (selected && dockCategory(selected) === section) return;
+    if (dockHover && !delayed) {
+      dockDelay = setTimeout(function(){ foldOnSectionExit(true); },150);
+      return;
+    }
+    var old = dockSnapshot();
+    // Folding shifts later columns. Keep focus on the same device by ID.
+    var restore = selected ? selected.id : dockExpanded;
+    dockExpanded = false;
+    var list = items('dev'), i = 0;
+    while (i < list.length && list[i].id !== restore) i++;
+    state.col.dev = i < list.length ? i : 0;
+    animateDock(old);
+  }
+  function toggleDock(target) {
+    clearTimeout(dockDelay);
+    if (target && target.id === '__frost_less') target = null;
+    var old = dockSnapshot();
+    var id = target ? target.id : dockExpanded;
+    // The first revealed device takes the collapsed control's position.
+    dockExpanded = false;
+    var list = items('dev'), index = 0;
+    while (index < list.length && list[index].id !== id) index++;
+    if (!list[index]) return;
+    if (target) dockExpanded = id;
+    state.col.dev = index;
+    animateDock(old);
+  }
+  function dockTile(d, i) {
+    var fr = I18N.lang() === 'fr';
+    var available = '+' + d.frostCount + (fr ? ' de plus' : ' more');
+    var label = 'HDMI ' + available;
+    if (d.id === '__frost_less') {
+      available = label = fr ? 'Réduire' : 'Show less';
+    } else if (d.id === '__frost_connected') {
+      label = fr ? d.frostCount + ' appareils connectés' : d.frostCount + ' connected devices';
+      available = '<svg class="port-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 20h8m-4-3v3"/></svg>' +
+        d.frostCount + (fr ? ' appareils' : ' devices') + ' <span class="port-arrow" aria-hidden="true">›</span>';
+    } else if (dockMode === 'grouped') {
+      available = '<svg class="port-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6h18v5l-4 4H7l-4-4zM7 15v3h10v-3"/></svg>' +
+        d.frostCount + ' ports <span class="port-arrow" aria-hidden="true">›</span>';
+      label = fr ? d.frostCount + ' ports disponibles' : d.frostCount + ' available ports';
+    }
+    return '<div class="tile dev frost-group" data-c="' + i + '" role="button" aria-expanded="' + (d.id === '__frost_less') + '"' +
+      ' aria-label="' + label + '"><div class="dhead"><div class="dico">' + available +
+      '</div><div class="dtx"><div class="nm">' + label + '</div></div></div></div>';
+  }
+
+
   function items(kind) {
     var out = [];
     // The apps' cards follow the Apps row, so arranging moves the row, not its cards.
@@ -1518,6 +2260,7 @@ function glassDate(d){
       var inside = folderItems();
       if (inside.length) out.push({ id: FOLDER_TILE, title: t('home.folder.title', 'More apps'), folder: inside });
     }
+    if (kind === 'dev' && !state.arranging) return dockGroup(out);
     var hasLineup = data.iptvStatus && data.iptvStatus.lineup > 0;
     if (kind === 'iptv' && data.sources && data.sources.iptv && (state.arranging || (!out.length && !hasLineup))) {
       out.push({ id: ADD_TILE, add: true, name: t('home.tv.addTitle', 'Add channels') });
@@ -1678,7 +2421,7 @@ function glassDate(d){
       var list = items(kind);
       var unavail = kind === 'ha' && !haRowActive();
       var tiles = '';
-      list.forEach(function (it, i) { tiles += TILE[kind](it, i); });
+      list.forEach(function (it, i) { var tile = TILE[kind](it, i); tiles += kind === 'dev' && dockMode === 'grouped' && !state.arranging ? groupedTile(tile,list,i) : tile; });
       var note = esc(rowNote(kind, list));
       var section = '<section class="row"' + (unavail ? ' data-unavail="1"' : '') + (list.length ? '' : ' data-empty="1"') + (rowOff(kind) ? ' data-off="1"' : '') + ' data-row="' + ri + '" data-key="' + kind + '">' +
         '<h2>' + esc(ROW_TITLES[kind]) + (list.length && note ? '<span>' + note + '</span>' : '') +
@@ -1810,7 +2553,7 @@ function glassDate(d){
   function cardsOn() { return !!(layout && layout.appCards === true); }
   // As a card, its logo from the card icon folder, or its own icon on the card.
   /* Inline vector artwork keeps the Home row legible at TV distance. */
-function glassArt(a) {
+var appPaintId=0;function glassArt(a) {
   var mark = {
     'com.webos.app.discovery':'<rect x="11" y="11" width="18" height="18" rx="5"/><rect x="35" y="11" width="18" height="18" rx="5"/><rect x="11" y="35" width="18" height="18" rx="5"/><rect x="35" y="35" width="18" height="18" rx="5"/>',
     'netflix':'<path opacity=".8" d="M16 6h11v50l-11 2zm21 0h11v52l-11-2z"/><path d="M16 6h11l21 52-12-2z"/>',
@@ -1835,7 +2578,10 @@ function glassArt(a) {
   }[a.id];
   if (!mark) return '<span class="frost">'+esc(String(a.title).charAt(0))+'</span>';
   if(mark.charAt(0)==='M') mark='<path fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="'+mark+'"/>';
-  return '<span class="frost"><svg aria-hidden="true" viewBox="0 0 64 64" fill="currentColor">'+mark+'</svg></span>';
+
+       var id='tileTint'+(++appPaintId),paint='url(#'+id+') currentColor';
+       var defs='<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="22" y1="9" x2="40" y2="56"><stop stop-color="currentColor"/><stop offset="1" class="tileBase" stop-color="currentColor"/></linearGradient></defs>';
+       return '<span class="frost"><svg aria-hidden="true" viewBox="0 0 64 64" fill="'+paint+'">'+defs+mark.replace(/stroke="currentColor"/g,'stroke="'+paint+'"')+'</svg></span>';
 }
 
   function appArt(a) {
@@ -1864,8 +2610,16 @@ function glassArt(a) {
   }
 
   function devTileHtml(d, i, cls, path, status, cec) {
+    var link = '';
+    if (status && (dockMode !== 'grouped' || state.arranging) && !d.tuner && cls.indexOf(' last') < 0) {
+      var shape = d.unused
+        ? 'M7 7H6a5 5 0 0 0 0 10h3 M15 7h3a5 5 0 0 1 0 10h-1 M4 3l16 18'
+        : 'M9 7H6a5 5 0 0 0 0 10h3 M15 7h3a5 5 0 0 1 0 10h-3 M7 12h10';
+      link = '<svg class="input-link" role="img" aria-label="' + esc(status) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><title>' + esc(status) + '</title><path d="' + shape + '"/></svg>';
+      status = '';
+    }
     var name = itemName(d);
-    return '<div class="' + cls + '" data-c="' + i + '"><div class="dhead">' + devIcon(d) + '<div class="dtx"><div class="nm">' + esc(name) + '</div>' +
+    return '<div class="' + cls + '" data-c="' + i + '"><div class="dhead">' + devIcon(d) + '<div class="dtx"><div class="input-name"><div class="nm">' + esc(name) + '</div>' + link + '</div>' +
       '<div class="path">' + esc(path) + '</div></div></div>' +
       '<div class="st"><em>' + esc(status) + '</em><span>' + (cec ? esc(cec) : '') + '</span></div>' +
       hiddenLabel + '</div>';
@@ -1883,6 +2637,8 @@ function glassArt(a) {
         hiddenLabel + folderLabel + '</div>';
     },
     dev: function (d, i) {
+      if (d.btAudio) return bluetoothTile(d,i);
+      if (d.frostCount) return dockTile(d, i);
       if (d.tuner) return tunerTileHtml(d, i);
       var last = false;
       // AV and Component are inputs as HDMI is, with a connection of their own.
@@ -2266,10 +3022,11 @@ function glassArt(a) {
   function setClass(el, name) { if (el.className !== name) el.className = name; }
 
   function applyFocus(instant, noScroll, previousRow) {
+    if (!instant) foldOnSectionExit();
     var rows = document.querySelectorAll('.row');
     for (var ri = 0; ri < rows.length; ri++) {
       if (previousRow !== undefined && ri !== previousRow && ri !== state.row) continue;
-      var rowEl = rows[ri], kind = rowEl.getAttribute('data-key'), active = ri === state.row && state.bar < 0 && !state.rail;
+      var rowEl = rows[ri], kind = rowEl.getAttribute('data-key'), active = !gearFocused && !(speakerIndex >= 0) && ri === state.row && state.bar < 0 && !state.rail;
       // Written only where it changes: each write dirties the style the
       // layout reads below then wait on, every key (a G3, webOS 9.2.2).
       setClass(rowEl, 'row' + (rowEl.getAttribute('data-empty') ? ' empty' : '') + (rowEl.getAttribute('data-off') ? ' off-row' : '') + (active ? ' active' : '') + (active && state.held ? ' held-row' : ''));
@@ -2972,11 +3729,56 @@ function glassArt(a) {
     if (!text) { el.className = 'none'; return; }
     $('rbatPct').textContent = text;
     el.setAttribute('aria-label', t('home.remoteBattery.ariaText', 'Remote battery: {level}', { level: text }));
-    el.className = b.low ? 'low' : '';
+    el.className = b.low ? (typeof b.level==='number' && b.level<=5?'low critical':'low') : '';
   }
 
+  // Paint a seamless tile once. The layer moves, individual drops do not need timers.
+  var effectsOn = true, effectMode = 'auto', rainCondition = '';
+  function setWeatherEffects(on, mode) {
+    effectsOn = on;
+    effectMode = mode === 'rain' || mode === 'snow' ? mode : 'auto';
+    frostRain(rainCondition);
+    if (layout) stageClass();
+  }
+  function frostRain(condition) {
+    rainCondition = condition || '';
+    if (effectMode === 'rain') condition = 'rainy';
+    var layer = $('frost-rain');
+    var heavy = condition === 'pouring' || condition === 'lightning-rainy';
+    if (!effectsOn || effectMode === 'snow' || iptvAppMode || !(heavy || condition === 'rainy' || condition === 'snowy-rainy')) {
+      layer.className = '';
+      return;
+    }
+    if (!layer.firstChild) {
+      var c=document.createElement('canvas');
+      c.width=990;c.height=720;
+      var ctx=c.getContext('2d');
+      if(!ctx)return;
+      ctx.lineCap='round';
+      for(var k=0;k<105;k++){
+        var x=Math.random()*990,y=Math.random()*180,len=5+Math.random()*10;
+        ctx.lineWidth=.65+Math.random()*.35;
+        ctx.strokeStyle='rgba(186,202,216,'+(.07+Math.random()*.13)+')';
+        ctx.beginPath();
+        for(var j=-1;j<4;j++){
+          var tx=(x-j*30+990)%990,ty=y+j*180;
+          ctx.moveTo(tx,ty);ctx.lineTo(tx-len/6,ty+len);
+          if(tx<len/6){ctx.moveTo(tx+990,ty);ctx.lineTo(tx+990-len/6,ty+len)}
+        }
+        ctx.stroke();
+      }
+      layer.appendChild(c);
+    }
+    layer.className=heavy?'wet heavy':'wet';
+  }
+  document.addEventListener('visibilitychange',function(){
+    document.documentElement.classList.toggle('rain-hidden',document.hidden);
+  });
+
   function renderWeather(w) {
-    var key = w && typeof w.temp === 'number' ? JSON.stringify([w.condition, w.temp, w.city, w.source]) : '';
+    if (!w || typeof w.temp !== "number" || !isFinite(w.temp)) w = null;
+    if ((w && w.condition || "") !== rainCondition) frostRain(w && w.condition);
+    var key = w && typeof w.temp === 'number' ? JSON.stringify([w.condition, w.temp, w.city, w.source, w.unit]) : '';
     if (key === shownWeather) return;
     shownWeather = key;
     // Snow set to follow the weather starts and stops with it.
@@ -2984,7 +3786,7 @@ function glassArt(a) {
     var tempC = key && w.unit === 'F' ? (w.temp - 32) * 5 / 9 : (key ? w.temp : 0);
     var icy = !!key && tempC <= ICY_BELOW;
     if (icy !== weatherIcy) { weatherIcy = icy; if (snowDepth.level >= 2) stageClass(); }
-    if (snowing !== weatherSnows) { weatherSnows = snowing; if (layout && layout.snow === 'weather') stageClass(); }
+    if (snowing !== weatherSnows) { weatherSnows = snowing; if (layout && effectMode === 'auto') stageClass(); }
     if (!key) { $('weather').className = 'none'; $('wxCredit').textContent = ''; return; }
     $('wxIcon').innerHTML = wxIcon(w.condition);
     $('wxTemp').textContent = Math.round(w.temp) + '°';
@@ -2995,9 +3797,6 @@ function glassArt(a) {
     $('weather').className = '';
   }
 
-  function refreshWeather() {
-    getJson('/api/home/weather', function (r) { renderWeather(r && r.ok ? r : null); });
-  }
 
   /*
    * Lines from Home Assistant under the clock (lib/home.js, setHomeInfo):
@@ -3093,7 +3892,28 @@ function glassArt(a) {
     return html;
   }
   var shownInfo = null;
+  var infoPrefs={}, rawInfo=null;
   function renderInfo(lines) {
+    rawInfo=lines;
+    var limit=Number(infoPrefs.homeInfoLimit);
+    if(!(limit>=1&&limit<=4))limit=infoPrefs.dashboard==='minimal'?0:infoPrefs.dashboard==='informative'?4:2;
+    var source=Array.isArray(lines)?lines.slice(0,4):[], order=String(infoPrefs.homeInfoOrder||'').trim().toLowerCase();
+    lines=[];
+    if(infoPrefs.homeInfoEnabled!==false && limit){
+      var used=[];
+      (order?order.split(','):['1','2','3','4']).forEach(function(token){
+        token=token.trim();
+        if(!token||lines.length>=limit)return;
+        for(var i=0;i<source.length;i++){
+          var item=source[i];
+          if(!item||used[i])continue;
+          if(/^[1-4]$/.test(token)?Number(token)!==i+1:String(item.label||'').trim().toLowerCase()!==token)continue;
+          var value=item.value!=null?item.value:item.v;
+          if(value==null||/^(unknown|unavailable|–|)$/i.test(String(value).trim()))continue;
+          used[i]=true;lines.push(item);break;
+        }
+      });
+    }
     // The day too: a date reads differently from midnight.
     var key = lines && lines.length ? JSON.stringify(lines) + new Date().toDateString() : '';
     if (key === shownInfo) return;
@@ -3286,6 +4106,12 @@ function glassArt(a) {
     var key = b && (b.title || (b.lines && b.lines.length)) ? (boardInStrip() ? 'strip ' : '') + JSON.stringify(b) : '';
     if (key === shownBoard) return;
     shownBoard = key;
+    var times = b && b.lines;
+    if (times && times.length === 2 && !boardInStrip() &&
+        /^(sunrise|lever du soleil)$/i.test(times[0].label) &&
+        /^(sunset|coucher du soleil)$/i.test(times[1].label)) {
+      $('weather').setAttribute('data-sun', b.title || 'Today');
+    } else $('weather').removeAttribute('data-sun');
     if (!key || boardInStrip()) {
       board = null;
       clearInterval(boardTimer); boardTimer = null;
@@ -3444,6 +4270,8 @@ function glassArt(a) {
     if (state.rail) return openSearch();
     var kind = rowKey(), it = items(kind)[colOf(kind)];
     if (!it) return;
+    if (it.btAudio) return toast('Bluetooth',it.name);
+    if (it.frostCount) return toggleDock(it);
     if (it.folder) return openFolder();
     if (kind === 'iptv') {
       if (it.add) return iptv.openAdder();
@@ -3662,6 +4490,7 @@ function glassArt(a) {
     var order = layout && layout.topOrder && layout.topOrder.length ? layout.topOrder : TOP_ITEMS;
     for (var i = 0; i < TOP_ITEMS.length; i++) {
       var el = $(TOP_ITEMS[i]), at = order.indexOf(TOP_ITEMS[i]);
+      if (order.join(',') === 'weather,info,board' && at >= 0 && at < 2) at = 1 - at;
       var value = alt || at === -1 ? '' : String(at + 1);
       el.style.webkitOrder = value;
       el.style.order = value;
@@ -3682,8 +4511,8 @@ function glassArt(a) {
   var ICY_BELOW = -5, weatherIcy = false;
   function snowFalls() {
     if (iptvAppMode) return false;
-    var mode = layout && layout.snow;
-    return mode === 'on' || (mode === 'december' && new Date().getMonth() === 11) || (mode === 'weather' && weatherSnows);
+    return !!layout && effectsOn && (effectMode === 'snow' || (effectMode === 'auto' && weatherSnows));
+
   }
   // The flakes on the page only while they fall where they can be seen.
   function syncSnowFlakes() {
@@ -3726,7 +4555,7 @@ function glassArt(a) {
   function settleSnow() {
     if (iptvAppMode) return false;
     var now = Date.now(), before = snowDepth.level;
-    if (document.hidden || !layout || !layout.snow || layout.snow === 'off' || layout.snowSettle === false) {
+    if (document.hidden || !layout || !effectsOn || effectMode === 'rain' || layout.snowSettle === false) {
       snowDepth = { level: 0, at: now };
       return before !== 0;
     }
@@ -5066,6 +5895,185 @@ function glassArt(a) {
 
   // ---------------------------------------------------------------- input
 
+// The host supplies speaker snapshots and handles transport commands.
+function playerCaption(root){
+  const box=root.querySelector('.np-copy'),line=document.createElement('span');
+  const title=root.querySelector('#np-title'),artist=root.querySelector('#np-album');
+  line.className='np-caption';box.appendChild(line);line.appendChild(title);line.appendChild(artist);
+  let animation=null,previous='',frame=0;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function measure(){
+    frame=0;
+    const width=box.clientWidth;
+    const key=JSON.stringify([title.textContent,artist.textContent,width,reduced.matches]);
+    if(previous===key)return;
+    previous=key;
+    if(animation)animation.cancel();
+    animation=null;
+    box.classList.remove('np-truncated');
+    box.title=[title.textContent,artist.textContent].filter(Boolean).join(' · ');
+    const distance=line.scrollWidth-width;
+    if(!width||distance<=1)return;
+    if(reduced.matches||!line.animate){box.classList.add('np-truncated');return}
+    // Read once after a pause, hold the end, then fade quietly back to the title.
+    const travel=Math.max(3600,distance*55),duration=travel+3400,end='translateX(-'+distance+'px)';
+    animation=line.animate([
+      {transform:'translateX(0)',opacity:1,offset:0},
+      {transform:end,opacity:1,offset:travel/duration},
+      {transform:end,opacity:1,offset:(travel+2400)/duration},
+      {transform:end,opacity:0,offset:(travel+2899)/duration},
+      {transform:'translateX(0)',opacity:0,offset:(travel+2900)/duration},
+      {transform:'translateX(0)',opacity:1,offset:1}
+    ],{delay:4000,duration,easing:'linear'});
+  }
+  function schedule(){if(!frame)frame=setTimeout(measure,0)}
+  if(window.ResizeObserver)new ResizeObserver(schedule).observe(box);
+  if(document.fonts)document.fonts.ready.then(()=>{previous='';schedule()});
+  if(reduced.addListener)reduced.addListener(schedule);
+  return schedule;
+}
+function frostPlayer(root, command) {
+  var keys = root.querySelectorAll('button'), active = null, timer = null;
+  var enabled = true, latest = [], progressMotion=null;
+  function stopProgress(){
+    clearInterval(timer);
+    if(progressMotion)progressMotion.cancel();
+    progressMotion=null;
+  }
+  var scheduleCaption=playerCaption(root);function setEnabled(value) {
+    enabled = !!value;
+    if (!enabled) {
+      stopProgress();
+      root.hidden = true;
+    } else update(latest);
+  }
+  function el(id) { return root.querySelector('#np-' + id); }
+  function tick() {
+    var a = active.attributes, length = a.media_duration;
+    var since = Date.parse(a.media_position_updated_at);
+    var elapsed = active.state === 'playing' && isFinite(since) ? Math.max(0, Date.now() - since) / 1000 : 0;
+    var pos = Math.min(length, Math.max(0, a.media_position + elapsed));
+    el('fill').style.transform = 'scaleX(' + pos / length + ')';
+    el('fill').parentNode.style.setProperty('--played',100 * pos / length + '%');
+    return pos;
+  }
+  function update(speakers) {
+    latest = speakers;
+    if (!enabled) return;
+    var playing = null, paused = null;
+    speakers.forEach(function (s) {
+      var a = s.attributes || {};
+      if (!a.media_title || a.device_class === 'tv' ||
+          (a.media_content_type && !/^(music|audio|track|playlist)$/.test(a.media_content_type))) return;
+      if (s.state === 'playing' && (!playing || (active && active.entity_id === s.entity_id))) playing = s;
+      if (s.state === 'paused' && active && active.entity_id === s.entity_id) paused = s;
+    });
+    active = playing || paused;
+    stopProgress();
+    root.hidden = !active;
+    if (!active) return;
+    var a = active.attributes, running = active.state === 'playing';
+    el('room').textContent = [a.friendly_name, running ? '' : 'Paused'].filter(Boolean).join('  ·  ');
+    if(el('title').textContent!==a.media_title)el('title').textContent=a.media_title;
+    if(el('album').textContent!==(a.media_artist||''))el('album').textContent=a.media_artist||'';scheduleCaption();
+    keys[1].setAttribute('aria-label',running ? 'Pause' : 'Play');
+    el('symbol').setAttribute('d',running ? 'M5 4h5v16H5zM14 4h5v16h-5z' : 'M6 3l15 9-15 9z');
+    el('time').hidden = !(a.media_duration > 0 && typeof a.media_position === 'number' && isFinite(a.media_position));
+    if (!el('time').hidden) {
+      var pos=tick(),fill=el('fill'),remaining=a.media_duration-pos;
+      if(running && remaining>0){
+        if(fill.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          progressMotion=fill.animate([{transform:fill.style.transform},{transform:'scaleX(1)'}],
+            {duration:remaining*1000,easing:'linear',fill:'forwards'});
+        }else timer=setInterval(tick,1000);
+      }
+    }
+  }
+  for (var i=0;i<keys.length;i++) (function (index) {
+    keys[index].onclick = function () {
+      if (enabled && active) command(active.entity_id, ['media_previous_track',active.state === 'playing' ? 'media_pause' : 'media_play','media_next_track'][index]);
+    };
+  })(i);
+  return {update:update, keys:keys, setEnabled:setEnabled};
+}
+
+  var speakerRoot = $('np'), speaker = frostPlayer(speakerRoot, speakerCommand);
+  var speakerIndex = -1, speakerOn = false, speakerBusy = false, speakerRead = null;
+  var speakerBase = 'http://127.0.0.1:18472';
+  function speakerFocus(i) {
+    if (speakerIndex === i) return;
+    speakerIndex = i;
+    for (var j=0;j<3;j++) speaker.keys[j].className = j === i ? 'chosen' : '';
+    if (i < 0) $('stage').removeAttribute('data-audio-focus');
+    else $('stage').setAttribute('data-audio-focus','');
+    if (data && layout) applyFocus(true,true);
+  }
+  function speakerClear() {
+    if (speakerRead) { speakerRead.abort(); speakerRead = null; }
+    speaker.update([]);
+    speakerFocus(-1);
+  }
+  function speakerRefresh() {
+    if (!speakerOn || document.hidden || document.documentElement.classList.contains('resting') ||
+        iptv.guide.open || iptv.player.open) return speakerClear();
+    if (speakerRead || speakerBusy) return;
+    var x = speakerRead = new XMLHttpRequest();
+    x.open('GET',speakerBase+'/player',true);
+    x.timeout=4500;
+    x.onloadend=function(){
+      if (x !== speakerRead) return;
+      speakerRead=null;
+      var s=null;
+      if(x.status===200) try{s=JSON.parse(x.responseText);}catch(e){}
+      speaker.update(s ? [s] : []);
+      if(speakerRoot.hidden) speakerFocus(-1);
+      if (s) for (var j=0;j<3;j++) speaker.keys[j].disabled = !(s.attributes.supported_features & [16,s.state==='paused'?16384:1,32][j]);
+    };
+    x.send();
+  }
+  function speakerCommand(id,action) {
+    if (speakerBusy || speakerRoot.hidden || !speakerOn) return;
+    speakerBusy=true;
+    var x=new XMLHttpRequest();
+    x.open('POST',speakerBase+'/playback/'+encodeURIComponent(id)+'/'+action,true);
+    x.timeout=6000;
+    x.onloadend=function(){
+      speakerBusy=false;
+      if(x.status!==200) toast('Speaker unavailable');
+      setTimeout(speakerRefresh,550);
+    };
+    x.send();
+  }
+  var gearOrigin=-1, gearFocused=false;
+  window.frostGearFocus=function(active){
+    if(gearFocused===active)return;
+    gearFocused=active;
+    if(active){
+      clearTimeout(okTimer);okDownAt=0;
+      if(speakerIndex>=0){gearOrigin=speakerIndex;speakerFocus(-1);return}
+    }
+    if(data&&layout)applyFocus(true,true);
+  };
+  window.returnToPlayer=function(left){
+    if(!speakerRoot.hidden && (left || gearOrigin>=0)) speakerFocus(left?2:gearOrigin);
+    gearOrigin=-1;
+  };
+  function speakerKey(k,repeat) {
+    if (speakerRoot.hidden || state.arranging || state.rail || state.bar>=0 || recents.open || folder.open || haCard.isOpen()) return false;
+    if (speakerIndex<0) {
+      if (k!==KEY.down) return false;
+      var next=nextShown(state.row+1,1);
+      if (next>=0 && next<layout.rows.length && shown(next)) return false;
+      speakerFocus(1);
+    } else if (k===KEY.up || k===KEY.back) speakerFocus(-1);
+    else if (k===KEY.left || k===KEY.right) speakerFocus(Math.max(0,Math.min(2,speakerIndex+(k===KEY.left?-1:1))));
+    else if (k===KEY.ok) { if (!repeat) speaker.keys[speakerIndex].click(); }
+    else if (k!==KEY.down) {speakerFocus(-1);return false;}
+    return true;
+  }
+  speakerRoot.addEventListener('click',function(e){e.stopPropagation();});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)speakerClear();});
+
   function onKeyDown(e) {
     if (saverUp) {
       e.preventDefault();
@@ -5159,6 +6167,15 @@ function glassArt(a) {
     }
     if (layoutBusy) { e.preventDefault(); return; }
     var k = e.keyCode;
+    if((k===KEY.down || (k===KEY.right && speakerIndex===2)) &&
+        !state.arranging && !state.rail && state.bar<0 && !recents.open && !folder.open && !haCard.isOpen() && !$('quickGear').hidden){
+      var below=nextShown(state.row+1,1);
+      if(speakerIndex>=0 || (speakerRoot.hidden && (below>=layout.rows.length || !shown(below)))){
+        gearOrigin=speakerIndex;
+        $('quickGear').focus();e.preventDefault();return;
+      }
+    }
+    if (speakerKey(k,okRepeat || e.repeat)) { e.preventDefault(); return; }
     if (k === KEY.ok) {
       // Acted on at release, unless held: a long press arranges.
       e.preventDefault();
@@ -5189,6 +6206,7 @@ function glassArt(a) {
       if (recents.open || recents.loading) return closeRecents();
       if (state.arranging && state.held) { state.held = false; return toggleHidden(); }
       if (state.arranging) return setArranging(false);
+      if (dockExpanded && rowKey() === 'dev') return toggleDock();
       if (iptvAppMode) return window.close();
       if (data && data.supported && data.supported.standalone && !data.supported.lgHomeOnClose) {
         return window.close();
@@ -5248,11 +6266,13 @@ function glassArt(a) {
     pointerX = e.clientX;
     pointerY = e.clientY;
     pointing = true;
-    hoverTile(e.target);
+    dockHover = true;
+    try { hoverTile(e.target); } finally { dockHover = false; }
     aim();
   }
   // Focuses the tile under the pointer, without moving its row.
   function hoverTile(target) {
+    if (speakerIndex>=0 && !speakerRoot.contains(target)) speakerFocus(-1);
     if (layoutBusy || !data || !layout) return;
     if (iptv.player.open) return iptv.playerPointer(target);
     if (iptv.guide.open) return iptv.guidePointer(target);
@@ -5369,7 +6389,7 @@ function glassArt(a) {
     { key: 'morning', from: 6, strength: 0.7 },
     { key: 'afternoon', from: 11, strength: 0.62 },
     { key: 'evening', from: 17, strength: 0.72 },
-    { key: 'night', from: 21, strength: 0.65 }
+    { key: 'night', from: 21, strength: 0.75 }
   ];
   var wallShown = null, wallFront = 0;
   /*
@@ -5508,17 +6528,17 @@ function glassArt(a) {
   var FROST_TINT_CSS = "#stage[data-landscape]:not([data-neutral]) #hm #ice stop," +
       "#stage[data-landscape]:not([data-neutral]) #hm #glint stop {stop-color:rgb(@ink@)}" +
       "#stage[data-landscape]:not([data-neutral]) #hm #ice stop:nth-child(2){stop-color:rgb(@edge@);stop-opacity:.51}" +
-      "#stage[data-landscape]:not([data-neutral]) #mer," +
-      "#stage[data-landscape]:not([data-neutral]) #rows .dev .dico," +
-      "#stage[data-landscape]:not([data-neutral]) #info svg {color:rgba(@ink@,.84)}" +
+      "#stage[data-landscape]:not([data-neutral]) #board,#stage[data-landscape]:not([data-neutral]) #rbat:not(.none),#stage[data-landscape]:not([data-neutral]) #weather[data-sun]:before,#stage[data-landscape]:not([data-neutral]) #mer,#stage[data-landscape]:not([data-neutral]) #np," +
+      "#stage[data-landscape]:not([data-neutral]) #rows .dev .dico,#stage[data-landscape]:not([data-neutral]) #rows .input-link," +
+      "#stage[data-landscape]:not([data-neutral]) #wxIcon svg,#stage[data-landscape]:not([data-neutral]) #info svg {color:rgba(@ink@,.84)}" +
       "@supports ((-webkit-background-clip:text) or (background-clip:text)) and (background:linear-gradient(155deg,rgba(229,239,255,.66),rgba(255,255,255,.8))) {" +
       "#stage[data-landscape]:not([data-neutral]) #dateText," +
       "#stage[data-landscape]:not([data-neutral]) #rows .row h2," +
       "#stage[data-landscape]:not([data-neutral]) #rows .dev .nm," +
       "#stage[data-landscape]:not([data-neutral]) #rows .dev .path," +
       "#stage[data-landscape]:not([data-neutral]) #rows .dev .st," +
-      "#stage[data-landscape]:not([data-neutral]) #info .info-line {" +
-      "  background-image:linear-gradient(155deg,rgba(@ink@,.87),rgb(@ink@) 42%,rgba(@ink@,.82) 75%,rgba(@ink@,.94));" +
+      "#stage[data-landscape]:not([data-neutral]) #wxTemp,#stage[data-landscape]:not([data-neutral]) #wxCond,#stage[data-landscape]:not([data-neutral]) #info .info-line {" +
+      "  background-image:linear-gradient(167deg,rgba(@ink@,.97),rgba(@ink@,.84) 36%,rgba(@ink@,.70) 74%,rgba(@ink@,.91));" +
       "}" +
       "}" +
       "#stage[data-landscape]:not([data-neutral]) #rows .app .frost," +
@@ -5530,6 +6550,71 @@ function glassArt(a) {
       "}" +
       "#stage[data-landscape]:not([data-neutral]) #rows .app .frost svg{color:rgb(@ink@);opacity:.81}";
   // Read the wallpaper once when it loads. No per-frame effects or polling.
+  // Reuse the primary tint's 24 x 14 sample. Bin hues by chroma, ignoring
+  // isolated bright pixels and nearly neutral shadows.
+  function wallpaperAccent(px, brightness) {
+    if (!px) return null;
+    var bins = [], main = null, best = null, score = 0, i;
+    for (i=0; i<px.length; i+=4) {
+      var r=px[i], g=px[i+1], b=px[i+2];
+      var high=Math.max(r,g,b), low=Math.min(r,g,b), span=high-low;
+      if (px[i+3]<128 || span<7 || high<14) continue;
+      var h=high===r ? (g-b)/span : high===g ? 2+(b-r)/span : 4+(r-g)/span;
+      var k=Math.round((h+6)*3)%18;
+      var bin=bins[k] || (bins[k]={key:k,n:0,w:0,sum:[0,0,0]});
+      var w=Math.min(90,span);
+      bin.n++;
+      bin.w+=w;
+      for(var j=0;j<3;j++) bin.sum[j]+=(px[i+j]-low)*w/span;
+      if (!main || bin.w>main.w) main=bin;
+    }
+    if (!main || main.n<3) return null;
+    for(i=0;i<bins.length;i++) {
+      var c=bins[i];
+      if (!c || c.n<3 || c.w<main.w*.06) continue;
+      var d=Math.abs(c.key-main.key);
+      d=Math.min(d,18-d);
+      if (d<2) continue;
+      var rank=c.w*Math.min(d,5);
+      if(rank>score){best=c;score=rank;}
+    }
+    // With one hue, differentiate the highlight by lightness instead.
+    var pick=best || main;
+    var base=155+Math.min(1,brightness*3)*39+(best?0:13);
+    var range=best?61:44;
+    return pick.sum.map(function(v){return Math.min(255,Math.round(base+range*v/pick.w));});
+  }
+
+  var sceneFadeTimer;
+  function paintTree(image,slot,index){
+    var tree=$('treeCrown'+index),old=$('treeCrown'+(1-index));
+    if(old)old.style.opacity='0';
+    if(wallChoice!=='landscape')return;
+    if(!tree){
+      tree=document.createElement('canvas');tree.id='treeCrown'+index;tree.className='treeCrown';
+      tree.setAttribute('aria-hidden','true');
+      tree.style.cssText='opacity:0;position:absolute;z-index:1;pointer-events:none;left:1380px;top:344px';
+      $('now').insertAdjacentElement('afterend',tree);
+    }
+    // Sample just the crown once per photo, matching the wallpaper's 3% overscan.
+    tree.width=80;tree.height=26;
+    try{
+      var ctx=tree.getContext('2d');
+      ctx.drawImage(image,-1437.6,-376.4,2035.2,1144.8);
+      var patch=ctx.getImageData(0,0,80,26),p=patch.data;
+      // Both night slots share the same photo, with a much darker sky behind the crown.
+      var night=slot.key==='night',sunset=slot.key==='evening';
+      var cutoff=night?8:(sunset?30:slot.key==='morning'?78:87),range=night?3:(sunset?12:18);
+      for(var i=0;i<p.length;i+=4){
+        var coverage=Math.max(0,Math.min(1,(cutoff-p[i+1])/range));
+        p[i+3]=Math.round(coverage*255);
+        for(var c=0;c<3;c++)p[i+c]*=slot.strength;
+      }
+      ctx.putImageData(patch,0,0);
+      tree.style.transform=drift.shown||'';
+      requestAnimationFrame(function(){if(wallFront===index)tree.style.opacity='1'});
+    }catch(ignore){tree.style.opacity='0'}
+  }
   function tintHome(image, slot) {
     var base = {night:[103,132,193],morning:[158,179,200],
                 afternoon:[148,181,194],evening:[215,157,133]}[slot.key];
@@ -5557,18 +6642,70 @@ function glassArt(a) {
     }
     // Resolve numeric colours once so older webOS engines need no CSS variables.
     var colours = {
-      ink: mix([246,246,247],.49+.42*light),
+      ink: slot.key==='morning' && wallChoice==='landscape'
+        ? mix([234,231,222],.96) : mix([246,246,247],.49+.42*light),
       edge: mix([227,231,240],.23+.53*light),
       deep: mix([5,9,18],.83-.08*light),
       glow: mix([221,228,239],.04+.57*light)
     };
-    var style = $('frostTint');
+    colours.sampled = wallpaperAccent(px,brightness);
+    frostSample = {colours:colours,slot:slot};
+    paintAccent(colours,slot);
+  }
+  var frostSample, customAccents = {};
+  function setAccents(prefs) {
+    customAccents = {};
+    ['default','morning','afternoon','evening','night'].forEach(function(key){
+      var hex = String(prefs['accent_'+key] || '').trim().replace(/^#/,'');
+      if (/^[a-f0-9]{6}$/i.test(hex)) customAccents[key] = hex.match(/../g).map(function(v){return parseInt(v,16);});
+    });
+    if (frostSample) paintAccent(frostSample.colours,frostSample.slot);
+  }
+  function paintAccent(colours,slot) {
+    if (slot.key === 'night' && wallChoice === 'landscape') $('stage').setAttribute('data-soft-night',''); else $('stage').removeAttribute('data-soft-night');
+    var manual = customAccents[slot.key] || customAccents.default;
+    var highlight = manual || colours.sampled || {morning:[180,215,232],afternoon:[232,213,174],evening:[225,184,165],night:[189,183,217]}[slot.key] || [224,202,179];
+    var regular = $('stage').hasAttribute('data-neutral') ? [242,248,255] : colours.ink.split(',');
+    if(!manual && wallChoice==='landscape'){
+       if(slot.key==='morning')highlight=[145,189,224];
+       if(slot.key==='afternoon')highlight=highlight.map(v=>Math.round(v*.92));
+       if(slot.key==='night'){
+         const tint=slot.from===0?[163,143,231]:[116,198,249];
+         highlight=highlight.map((v,i)=>Math.round(v*.55+tint[i]*.45));
+       }
+     }
+     function accentBlend(amount) {
+      // Increase the colour distance from the wallpaper tint across all accents.
+      return highlight.map(function(v,k){
+        var base = Number(regular[k]);
+        return Math.max(0,Math.min(255,Math.round(base + (v-base)*amount*(manual || colours.sampled ? 1 : 1.3225))));
+      }).join(',');
+    }
+    colours.selected = accentBlend(manual || !colours.sampled ? .65 : 1);
+    colours.weather = accentBlend(.85);
+    colours.accent = accentBlend(1);
+    if(window.tintQuickSettings)window.tintQuickSettings(colours,manual);var style = $('frostTint');
     if (!style) {
       style = document.createElement('style');
       style.id = 'frostTint';
       document.head.appendChild(style);
     }
-    style.textContent = FROST_TINT_CSS.replace(/@([a-z]+)@/g, function (_, key) { return colours[key]; });
+    var dual='#stage[data-landscape][data-dual]:not([data-neutral]) ';
+       function tint(selectors,rules){return selectors.split(',').map(function(s){return dual+s;}).join(',')+'{'+rules+'}'}
+       var accentRules=
+         tint('#rows .app.focus .frost svg','color:rgb(@selected@);opacity:1')+
+         tint('#rbat:not(.none),#board .info-value,#np-title,#np-album,#np .np-keys button','color:rgb(@ink@)')+
+         tint('#rows .dev[data-category]:before','color:rgb(@ink@);-webkit-text-fill-color:currentColor;opacity:.74')+
+         tint('#np-album','opacity:.74')+
+         tint('#wxIcon svg,#rbat svg','color:rgb(@weather@)')+
+         tint('#rbat.critical svg','color:#ff995c')+
+         tint('#rows .dev.focus .dico,#rows .dev.focus .input-link,#np-fill,#np .np-keys button.chosen,#np .np-keys button:hover,#np .np-keys button:focus','color:rgb(@accent@);opacity:1');
+
+       accentRules+='#stage[data-landscape][data-dual]:not([data-neutral]) #hm #ice stop:first-child{stop-color:rgb(@selected@)}'+
+         '#stage[data-landscape][data-dual]:not([data-neutral]) #rows .app .tileBase{stop-color:rgb(@ink@)}'+
+         '#stage[data-landscape][data-dual]:not([data-neutral]) #rows .app .frost::before{background:linear-gradient(155deg,rgba(@selected@,.15),rgba(@selected@,.04) 42%,transparent 73%)}';
+       if (manual) accentRules = accentRules.split(":not([data-neutral])").join("");
+    style.textContent = (FROST_TINT_CSS + accentRules).replace(/@([a-z]+)@/g, function (_, key) { return colours[key]; });
     $('stage').setAttribute('data-landscape','on');
   }
   function wallSlot() {
@@ -5584,6 +6721,8 @@ function glassArt(a) {
     wallRevision = w && w.revision || '';
     var wasChoice = wallChoice;
     wallChoice = w && w.choice || '';
+    if(wallChoice==='landscape')$('now').setAttribute('data-tree','');
+    else $('now').removeAttribute('data-tree');
     wallPictures = w && w.pictures || [];
     wallVideoSources = w && w.videoUrls || [];
     wallVideoItems = w && w.videoItems || wallVideoSources.map(function (source) { return { url: source, title: '', pointsOfInterest: [] }; });
@@ -5746,8 +6885,20 @@ function glassArt(a) {
     img.onload = function () {
       if (!wallAvailable || anim.style !== 'off') return;
       if (shuffled ? wallChoice !== 'shuffle' || shuffle.id !== picture
-        : wallChoice === 'shuffle' || wallRevision !== revision || wallSlot().key !== slot.key) return;
+        : wallChoice === 'shuffle' || wallRevision !== revision || wallSlot() !== slot) return;
+      if(wallShown && !reducedMotion && layout && layout.wallCrossfade!==false){
+        $('stage').setAttribute('data-scene-fade','');
+        clearTimeout(sceneFadeTimer);
+        sceneFadeTimer=setTimeout(function(){$('stage').removeAttribute('data-scene-fade')},2400);
+      }
       tintHome(img, slot);
+      // Midnight reuses the night photo. Fade its opacity in place to avoid a dark dip.
+      if(slot.key==='night' && wallShown && wallShown.indexOf('night@'+revision+'@')===0){
+        prev.style.opacity=slot.strength;
+        wallShown=id;
+        return;
+      }
+      paintTree(img,slot,1-wallFront);
       wallShown = id;
       next.style.backgroundImage = 'url(' + src + ')';
       next.style.opacity = slot.strength;
@@ -7130,7 +8281,9 @@ function glassArt(a) {
   }
   function showReadings(view) {
     rest(!!view.covered);
+    if (view.covered) speakerClear(); else speakerRefresh();
     saverUp = !!(view.covered && view.saver);
+    refreshBluetooth(view.covered);
     renderInfo(view.info || null);
     renderBoard(view.board || null);
     renderNews(view.news || null);
@@ -7141,7 +8294,7 @@ function glassArt(a) {
     if (!data || !layout) { pendingView = view; return; }
     pendingView = null;
     // The kit calls raw HA values "value". The formatter expects "v".
-    var lines = view.info.map(function (line) {
+    var lines = (view.info || []).map(function (line) {
       return { icon: line.icon, label: line.label, v: line.value, unit: line.unit, before: line.before };
     });
     showReadings({ covered: view.covered, saver: view.saver, info: lines,
@@ -7503,7 +8656,6 @@ function glassArt(a) {
   else { try { if (window.localStorage.getItem(IPTV_ON_KEY) === '1') loadIptv(); } catch (e) {} }
   load();
   if (!iptvAppMode && !nativeBeats) {
-    refreshWeather();
     refreshInfo();
   }
   bootMark('scriptEnd');

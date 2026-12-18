@@ -1,35 +1,41 @@
 # Frost Home
 
-A lightweight, translucent launcher for [Glasshouse](https://github.com/rorygallagher2024/glasshouse) on LG webOS TVs.
+Frost Home is a launcher for [Glasshouse](https://github.com/rorygallagher2024/glasshouse) on LG webOS TVs. It shows up to seven apps at a time, with a clock, optional readings and a row of inputs.
 
-![Frost Home at sunset with YouTube focused and no input highlighted](preview.png)
+![Frost Home in Balanced mode with a console connected and sample weather and indoor readings](preview.png)
 
-*Preview of the main branch with sample data and the evening Landscape wallpaper by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The photo is not bundled in the ZIP or covered by the code license. Frost Home uses your own Glasshouse wallpaper and device lists.*
+The preview uses sample data and the evening Landscape wallpaper by [@Nutcasey](https://github.com/Nutcasey) from [Glasshouse wallpapers](https://github.com/rorygallagher2024/glasshouse-wallpapers). The photo is separate from the ZIP and code licence.
 
 ## Install
 
-1. Download **frost-home-v1.0.4.zip** from [Releases](https://github.com/udondondong/frost-home/releases/tag/v1.0.4).
-2. In the Glasshouse dashboard, open **Home → Launchers → Custom** and upload the ZIP. Select Frost Home.
-3. To switch back, choose Glasshouse Home or LG Home on the same tab. No server files need replacing.
+1. Use Glasshouse 0.180.0 or later. Download [frost-home-v1.2.0.zip](https://github.com/udondondong/frost-home/releases/download/v1.2.0/frost-home-v1.2.0.zip).
+2. In the Glasshouse web dashboard, open **Home → Launchers → Custom**, upload the ZIP and choose Frost Home. You can also install it from Community launchers once the update is listed.
+3. Choose your wallpaper and arrange your apps in Glasshouse. Switch back to Glasshouse Home or LG Home from the same tab.
 
-## Make it yours
+## Settings
 
-With the preview build on Glasshouse 0.180.0 or later, open **Home → Home customisation → Launcher settings**. You can match colours to the wallpaper, choose small, standard or large icons, switch between a glass and solid clock, and turn selection animation on or off. Saving updates the screen without reloading. With animation off, the selected tile still grows instantly. These controls require the preview's `launcher.json` alongside `index.html` at the root of the ZIP. The 1.0.4 release predates these controls.
+Select the gear in the bottom right for quick changes. **Advanced settings** displays a QR code for the TV's web dashboard. Scan it from the same network. Sign in if prompted. The shortcut waits for Launcher settings to load and scrolls there once. If it cannot open, use **Home → Home customisation → Launcher settings** in your usual Glasshouse dashboard.
 
-The preview uses `Glasshouse.onBeat` for Home Info, the board, news and remote battery. `Glasshouse.setIptv` keeps the guide or player visible as the current source. A read-only listener picks up extra fields such as wallpaper revisions and weather attribution from the same response. Older kits use the previous heartbeat integration and default appearance.
+Choose Compact, Balanced or Detailed. The clock, icons and controls pick up colours from the wallpaper. You can override the accent for different times of day. Choose grouped, expandable or compact inputs. Move away from an expanded group to fold it. The selected app grows, and moving past the seventh app brings more into view.
 
-On the main branch, the clock, icons and labels pick up colours from each wallpaper when it loads. The same picture looks softer at night. Frost Home samples a small copy on the TV and uses a time-of-day palette if the picture can't be sampled. This feature isn't in the 1.0.4 ZIP.
+Weather comes from Glasshouse. Choose automatic effects, rain or snow, or disable effects to reduce animation. The remote battery indicator depends on Glasshouse supplying a reading from a compatible remote.
 
-Choose your wallpaper in Glasshouse. Try the Landscape set with 35% darkening and motion off. Keep the clock on and put Apps first for the layout shown above. You can reorder apps and inputs in the dashboard. The launcher uses its own standard view with a left-aligned clock, icon tiles and no Last opened panel. Common apps have monochrome symbols, others use their first letter. If you have two similar apps, renaming them with distinct initials can help.
+## Home information
 
-The Apps row shows at most seven icons at rest. Apps and Inputs fade into the wallpaper at the edges as you scroll. Move right past the seventh to reach more apps, or left to return. Use the arrow keys to navigate and OK to open a tile. The selected tile grows. Static highlights avoid live blur and SVG refraction. The clock and app symbols still use SVG.
+Home Assistant is optional. Send up to four labelled values through Glasshouse Home Info. Frost Home uses the readings already delivered by Glasshouse. Empty and unavailable values stay hidden.
 
-Home Assistant is optional. To show indoor readings, configure Home Info in Glasshouse and send your values through its Home Assistant integration. No credentials or readings are bundled. The launcher uses the local Glasshouse APIs and shares its layout settings, so changes made through the built-in arrangement controls can affect other views.
+- **Show home information** turns the readings on or off.
+- **Number of readings** defaults to Automatic. Compact hides them, Balanced shows up to two and Detailed shows up to four. Choosing 1 through 4 overrides that limit across layouts.
+- **Readings and order** accepts comma-separated labels or positions. If your feed sends Indoor followed by Humidity, enter `Humidity, Indoor` or `2, 1` to reverse them. Enter `Indoor` to keep only that reading. Leave blank to follow the original order. Add new sensors in Home Assistant.
+
+## Optional music controls
+
+Leave **Music player** off on a standard installation. It requires a separate compatible service running on the TV at `http://127.0.0.1:18472`. This release contains the launcher only. The service must supply the active speaker via `GET /player` and accept `POST /playback/{entity_id}/{action}`. Enabling this option alone does not connect Glasshouse to speakers.
 
 ## Compatibility and source
 
-Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT license. The complete launcher source is in index.html. It relies on the host's Home assets, fonts, dashboard APIs and injected launcher kit. It is not a standalone web page. Internal API changes in other versions may affect compatibility.
+Adapted from [Glasshouse Home at fb50b63](https://github.com/rorygallagher2024/glasshouse/blob/fb50b63d5d050bb70b12e9cadae38f4c793c4f48/server/assets/home.html) under the MIT licence. The launcher uses Glasshouse assets, fonts, APIs and the injected launcher kit. The kit supplies heartbeat readings and keeps the IPTV guide flag current. Glasshouse API changes may affect compatibility.
 
-Version 1.0.4 was tested locally in Chrome with the Glasshouse launcher kit, sample data and simulated gradient fallback. The previous custom ZIP was installed and tested in the Glasshouse 0.178.0 emulator configured for webOS 11.2. The earlier integrated design also ran on an LG OLED TV. The packaged version has not been tested on physical hardware or older webOS releases.
+The preview build ran on an LG OLED with Glasshouse 0.180.0. The release build was tested in Chrome with simulated readings and the Glasshouse launcher kit. Older webOS versions remain untested.
 
 Launcher code is MIT licensed. App names and marks belong to their respective owners. Independent community project.

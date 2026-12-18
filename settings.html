@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Frost Home · Glasshouse</title>
+<style>
+html,body{margin:0;background:#101114;color:white;font:16px system-ui}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#101114}
+a{color:white}
+</style>
+<a href="/?tab=home#home-launcher-settings">Glasshouse Home</a>
+<script>
+(function(){
+  var frame=document.createElement('iframe');
+  frame.title='Glasshouse Home';
+  frame.onload=function(){
+    var doc=frame.contentDocument;
+    if(!doc)return;
+    var start=Date.now(),last=null,stable=0;
+    function stop(){clearInterval(timer)}
+    function cancel(){stop();frame.dataset.cancelled='true'}
+    ['pointerdown','touchstart','wheel','keydown'].forEach(function(type){
+      doc.addEventListener(type,cancel,{once:true,passive:true});
+    });
+    var timer=setInterval(function(){
+      if(frame.dataset.cancelled||Date.now()-start>10000){stop();return}
+      var fields=doc.getElementById('home-launcher-settings');
+      if(!fields||!fields.firstElementChild||!fields.offsetHeight)return;
+      var group=doc.getElementById('home-g-launcher-settings')||fields;
+      var y=group.getBoundingClientRect().top;
+      stable=y===last?stable+1:0;last=y;
+      if(stable<3)return;
+      stop();
+      group.style.scrollMarginTop='86px';
+      group.scrollIntoView({block:'start'});
+    },100);
+    frame.onload=null;
+  };
+  frame.src='/?tab=home';
+  document.body.appendChild(frame);
+})();
+</script>
+</html>

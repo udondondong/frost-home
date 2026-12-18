@@ -1,22 +1,400 @@
 {
   "name": "Frost Home",
-  "version": "1.1.0-preview.1",
+  "version": "1.2.0",
   "author": "udondondong",
   "license": "MIT",
   "description": "A translucent clock, wallpaper colours and seven monochrome apps per row.",
   "settings": [
-    { "key": "adaptiveAccent", "type": "toggle", "label": {"en":"Match colours to wallpaper","fr":"Adapter les couleurs au fond d’écran"}, "default": true },
-    { "key": "iconSize", "type": "select", "label": {"en":"App icon size","fr":"Taille des icônes"}, "default": "standard",
+    {
+      "key": "dashboard",
+      "type": "select",
+      "label": {
+        "en": "Dashboard layout",
+        "fr": "Disposition du tableau de bord"
+      },
+      "default": "balanced",
       "options": [
-        {"value":"small","label":{"en":"Small","fr":"Petite"}},
-        {"value":"standard","label":{"en":"Standard","fr":"Standard"}},
-        {"value":"large","label":{"en":"Large","fr":"Grande"}}
-      ] },
-    { "key": "clockStyle", "type": "select", "label": {"en":"Clock style","fr":"Style de l’horloge"}, "default": "glass",
+        {
+          "value": "minimal",
+          "label": {
+            "en": "Compact",
+            "fr": "Compacte"
+          }
+        },
+        {
+          "value": "balanced",
+          "label": {
+            "en": "Balanced",
+            "fr": "Équilibrée"
+          }
+        },
+        {
+          "value": "informative",
+          "label": {
+            "en": "Detailed",
+            "fr": "Détaillée"
+          }
+        }
+      ]
+    },
+    {
+      "key": "adaptiveAccent",
+      "type": "toggle",
+      "label": {
+        "en": "Match colours to wallpaper",
+        "fr": "Adapter les couleurs au fond d’écran"
+      },
+      "default": true
+    },
+    {
+      "key": "iconSize",
+      "type": "select",
+      "label": {
+        "en": "App icon size",
+        "fr": "Taille des icônes"
+      },
+      "default": "standard",
       "options": [
-        {"value":"glass","label":{"en":"Glass","fr":"Verre"}},
-        {"value":"solid","label":{"en":"Solid","fr":"Opaque"}}
-      ] },
-    { "key": "animateFocus", "type": "toggle", "label": {"en":"Animate app and input selection","fr":"Animer la sélection des applications et des entrées"}, "default": true }
+        {
+          "value": "small",
+          "label": {
+            "en": "Small",
+            "fr": "Petite"
+          }
+        },
+        {
+          "value": "standard",
+          "label": {
+            "en": "Standard",
+            "fr": "Standard"
+          }
+        },
+        {
+          "value": "large",
+          "label": {
+            "en": "Large",
+            "fr": "Grande"
+          }
+        }
+      ]
+    },
+    {
+      "key": "clockStyle",
+      "type": "select",
+      "label": {
+        "en": "Clock style",
+        "fr": "Style de l’horloge"
+      },
+      "default": "glass",
+      "options": [
+        {
+          "value": "glass",
+          "label": {
+            "en": "Glass",
+            "fr": "Verre"
+          }
+        },
+        {
+          "value": "solid",
+          "label": {
+            "en": "Solid",
+            "fr": "Opaque"
+          }
+        }
+      ]
+    },
+    {
+      "key": "animateFocus",
+      "type": "toggle",
+      "label": {
+        "en": "Animate app and input selection",
+        "fr": "Animer la sélection des applications et des entrées"
+      },
+      "default": true
+    },
+    {
+      "key": "accentStyle",
+      "type": "select",
+      "label": {
+        "en": "Accent style",
+        "fr": "Style de couleur"
+      },
+      "default": "dual",
+      "options": [
+        {
+          "value": "dual",
+          "label": {
+            "en": "Dual accent",
+            "fr": "Deux couleurs"
+          }
+        },
+        {
+          "value": "mono",
+          "label": {
+            "en": "Monochrome",
+            "fr": "Monochrome"
+          }
+        }
+      ]
+    },
+    {
+      "key": "accent_default",
+      "type": "text",
+      "maxLength": 7,
+      "placeholder": "#E1B8A5",
+      "label": {
+        "en": "Default accent",
+        "fr": "Accent · Par défaut"
+      },
+      "help": {
+        "en": "Dual accent · #RRGGBB. Leave blank to inherit the default or automatic colour.",
+        "fr": "Deux couleurs · #RRGGBB. Laisser vide pour la couleur par défaut ou automatique."
+      }
+    },
+    {
+      "key": "accent_morning",
+      "type": "text",
+      "maxLength": 7,
+      "placeholder": "#E1B8A5",
+      "label": {
+        "en": "Morning accent",
+        "fr": "Accent · Matin"
+      },
+      "help": {
+        "en": "Dual accent · #RRGGBB. Leave blank to inherit the default or automatic colour.",
+        "fr": "Deux couleurs · #RRGGBB. Laisser vide pour la couleur par défaut ou automatique."
+      }
+    },
+    {
+      "key": "accent_afternoon",
+      "type": "text",
+      "maxLength": 7,
+      "placeholder": "#E1B8A5",
+      "label": {
+        "en": "Day accent",
+        "fr": "Accent · Journée"
+      },
+      "help": {
+        "en": "Dual accent · #RRGGBB. Leave blank to inherit the default or automatic colour.",
+        "fr": "Deux couleurs · #RRGGBB. Laisser vide pour la couleur par défaut ou automatique."
+      }
+    },
+    {
+      "key": "accent_evening",
+      "type": "text",
+      "maxLength": 7,
+      "placeholder": "#E1B8A5",
+      "label": {
+        "en": "Sunset accent",
+        "fr": "Accent · Soir"
+      },
+      "help": {
+        "en": "Dual accent · #RRGGBB. Leave blank to inherit the default or automatic colour.",
+        "fr": "Deux couleurs · #RRGGBB. Laisser vide pour la couleur par défaut ou automatique."
+      }
+    },
+    {
+      "key": "accent_night",
+      "type": "text",
+      "maxLength": 7,
+      "placeholder": "#E1B8A5",
+      "label": {
+        "en": "Night accent",
+        "fr": "Accent · Nuit"
+      },
+      "help": {
+        "en": "Dual accent · #RRGGBB. Leave blank to inherit the default or automatic colour.",
+        "fr": "Deux couleurs · #RRGGBB. Laisser vide pour la couleur par défaut ou automatique."
+      }
+    },
+    {
+      "key": "weatherEffects",
+      "type": "toggle",
+      "label": {
+        "en": "Weather effects",
+        "fr": "Effets météo"
+      },
+      "default": true
+    },
+    {
+      "key": "weatherMode",
+      "type": "select",
+      "label": {
+        "en": "Weather effect",
+        "fr": "Effet météo"
+      },
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique"
+          }
+        },
+        {
+          "value": "rain",
+          "label": {
+            "en": "Rain",
+            "fr": "Pluie"
+          }
+        },
+        {
+          "value": "snow",
+          "label": {
+            "en": "Snow",
+            "fr": "Neige"
+          }
+        }
+      ]
+    },
+    {
+      "key": "showAirPlay",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "en": "Show AirPlay shortcut",
+        "fr": "Afficher le raccourci AirPlay"
+      }
+    },
+    {
+      "key": "showRemoteBattery",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "en": "Show remote battery",
+        "fr": "Afficher la batterie de la télécommande"
+      },
+      "help": {
+        "en": "Uses the battery readings provided by Glasshouse Home.",
+        "fr": "Utilise le niveau fourni par Glasshouse Home."
+      }
+    },
+    {
+      "key": "inputDock",
+      "type": "select",
+      "label": {
+        "en": "Input layout",
+        "fr": "Disposition des entrées"
+      },
+      "default": "grouped",
+      "options": [
+        {
+          "value": "grouped",
+          "label": {
+            "en": "Grouped",
+            "fr": "Groupée"
+          }
+        },
+        {
+          "value": "expandable",
+          "label": {
+            "en": "Expandable",
+            "fr": "Dépliable"
+          }
+        },
+        {
+          "value": "compact",
+          "label": {
+            "en": "Compact",
+            "fr": "Compacte"
+          }
+        }
+      ]
+    },
+    {
+      "key": "speakerPlayer",
+      "type": "toggle",
+      "default": false,
+      "label": {
+        "en": "Music player",
+        "fr": "Lecteur audio"
+      },
+      "help": {
+        "en": "Requires a separate compatible speaker service on the TV. Standard Glasshouse installations should leave this off.",
+        "fr": "Nécessite un service audio compatible installé séparément sur le téléviseur. Laissez cette option désactivée sur une installation standard."
+      }
+    },
+    {
+      "key": "homeInfoEnabled",
+      "type": "toggle",
+      "default": true,
+      "label": {
+        "en": "Show home information",
+        "fr": "Afficher les données du domicile"
+      },
+      "help": {
+        "en": "Shows readings supplied by Glasshouse Home Info. Empty or unavailable readings stay hidden.",
+        "fr": "Affiche les données reçues de Glasshouse Home Info. Les valeurs indisponibles restent masquées."
+      }
+    },
+    {
+      "key": "homeInfoLimit",
+      "type": "select",
+      "default": "auto",
+      "label": {
+        "en": "Number of readings",
+        "fr": "Nombre de valeurs"
+      },
+      "options": [
+        {
+          "value": "auto",
+          "label": {
+            "en": "Automatic",
+            "fr": "Automatique"
+          }
+        },
+        {
+          "value": "1",
+          "label": {
+            "en": "1",
+            "fr": "1"
+          }
+        },
+        {
+          "value": "2",
+          "label": {
+            "en": "2",
+            "fr": "2"
+          }
+        },
+        {
+          "value": "3",
+          "label": {
+            "en": "3",
+            "fr": "3"
+          }
+        },
+        {
+          "value": "4",
+          "label": {
+            "en": "4",
+            "fr": "4"
+          }
+        }
+      ],
+      "help": {
+        "en": "Automatic shows none in Compact, up to two in Balanced and four in Detailed. Choose a number to override this in every layout.",
+        "fr": "En automatique, aucune en mode Compacte, deux au maximum en mode Équilibrée et quatre en mode Détaillée. Un nombre fixe s’applique à toutes les dispositions."
+      }
+    },
+    {
+      "key": "homeInfoOrder",
+      "type": "text",
+      "maxLength": 180,
+      "default": "",
+      "placeholder": {
+        "en": "Humidity, Indoor",
+        "fr": "Humidité, Température"
+      },
+      "label": {
+        "en": "Readings and order",
+        "fr": "Valeurs et ordre"
+      },
+      "help": {
+        "en": "Leave blank for all readings in their original order. To select and sort, enter labels separated by commas or positions such as 2, 1. Add new sensors in Home Assistant.",
+        "fr": "Laissez vide pour conserver l’ordre d’origine. Saisissez les noms séparés par des virgules ou les positions, par exemple 2, 1. Ajoutez les capteurs dans Home Assistant."
+      }
+    }
   ]
 }
