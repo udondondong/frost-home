@@ -2,19 +2,29 @@
 
 Frost Home is a launcher for [Glasshouse](https://github.com/rorygallagher2024/glasshouse) on LG webOS TVs. It shows up to seven apps at a time, with a clock, optional readings and a row of inputs.
 
-![Frost Home in Balanced mode with a console connected and sample weather and indoor readings](preview.png)
-
 ## From morning to late night
 
-Here’s the same home screen at five times of day. With the Landscape wallpaper set, the icons and clock pick up the colours of each scene. Select any image for a closer look.
+Here’s the Balanced layout with the Landscape wallpaper set. The clock and icons pick up colours from each scene. The night and late-night views share a wallpaper, with different accents based on the time.
 
-| Morning · 8:32 | Afternoon · 14:32 |
-| --- | --- |
-| [![Morning over the lake](previews/morning.png)](previews/morning.png) | [![Afternoon light on the mountains](previews/afternoon.png)](previews/afternoon.png) |
-| **Night · 22:32** | **Late night · 2:32** |
-| [![Night with blue accents](previews/night.png)](previews/night.png) | [![Late night with muted violet accents](previews/late-night.png)](previews/late-night.png) |
+**Morning · 08:32**
 
-The sunset view at 18:32 is shown above.
+[![Morning over the lake](previews/morning.png)](previews/morning.png)
+
+**Afternoon · 14:32**
+
+[![Afternoon light on the mountains](previews/afternoon.png)](previews/afternoon.png)
+
+**Sunset · 18:32**
+
+[![Sunset with warm accents and sample indoor readings](preview.png)](preview.png)
+
+**Night · 22:32**
+
+[![Night with blue accents](previews/night.png)](previews/night.png)
+
+**Late night · 02:32**
+
+[![Late night with muted violet accents](previews/late-night.png)](previews/late-night.png)
 
 ## Weather effects
 
@@ -26,7 +36,9 @@ Choose **Automatic** to follow the weather reported by Glasshouse. You can also 
 
 ## Music player · personal setup
 
-I use a separate speaker service on my TV. The controls below the inputs let me skip tracks or pause playback while I’m on the home screen. **The community download leaves out the player and speaker service.**
+**The music player is part of my personal setup.** I can pause music or skip tracks from the home screen, even when the music is playing on speakers in another room.
+
+A small service on my TV uses Home Assistant to find the active speaker or Cast group and send it playback commands. I configured it for the speakers in my home. The launcher ZIP alone can’t do that, so I left the controls and the service out of the community download.
 
 ![Personal build with playback controls, track, artist and progress below the inputs](previews/music.png)
 
